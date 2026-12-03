@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="朕的钱是一款本地资产账本。分币种记录个人资产与投资盈亏，支持网页和 Android。">
+  <title>朕的钱 · 本地资产账本</title>
+  <link rel="icon" href="media/icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="mast">
+    <div class="bar wrap">
+      <a class="brand" href="#top"><img src="media/icon.png" width="36" height="36" alt="">朕的钱</a>
+      <nav aria-label="产品导航">
+        <a href="#trends">资产走势</a><a href="#privacy">本地存储</a><a class="nav-download" href="#downloads">下载</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="headline">
+      <div class="hero-copy">
+        <h1 id="headline">资产有数<br>盈亏有据</h1>
+        <p>一本个人资产账本。存款、理财与股票按币种归集，历次盘点留存可查。</p>
+        <div class="actions">
+          <a class="button primary" href="app/">打开网页版 <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="downloads/raise-up-android.apk" download>下载 Android 版</a>
+        </div>
+      </div>
+      <figure class="showcase" aria-label="同一份示例账本在电脑和手机上的资产总览">
+        <div class="screen"><img src="media/overview.webp" width="1920" height="1200" alt="电脑版示例账本，可见资产总额、近一年变化及资产分布。"></div>
+        <div class="phone"><img src="media/overview-mobile.webp" alt="手机版示例账本的资产总览与走势。"></div>
+      </figure>
+    </section>
+    <section id="trends" class="trend-section">
+      <div class="feature wrap">
+        <div class="feature-copy">
+          <h2>资产走势</h2>
+          <p>资产总额随历次盘点形成曲线。工资收入与投资收益分开统计，银行理财与股票的盈亏可分别查看。</p>
+          <p>选中曲线上的一点，即可回看当日记录。</p>
+        </div>
+        <figure class="chart"><img src="media/investment.webp" width="1338" height="599" loading="lazy" alt="投资盈亏示例，银行理财与股票投资分别以两条折线呈现。"></figure>
+      </div>
+    </section>
+    <section id="privacy" class="privacy">
+      <div class="feature wrap">
+        <div class="lock-scene" aria-hidden="true"><div class="lock"><div class="shackle"></div><div class="lock-body"><i></i></div></div></div>
+        <div class="feature-copy">
+          <h2>本地存储</h2>
+          <p>账本保存在个人设备上，余额与收益均在本机计算。账户余额、持仓及交易明细不会上传至服务器。</p>
+          <p>账本可导出为独立文件，用于备份或迁移。</p>
+        </div>
+      </div>
+    </section>
+    <section id="downloads" class="downloads wrap">
+      <h2>下载与使用</h2>
+      <ul>
+        <li><div><h3>网页版</h3><p>使用浏览器打开，账本保存在当前设备。</p></div><a href="app/">打开网页版 <span aria-hidden="true">↗</span></a></li>
+        <li><div><h3>Android 版</h3><p>Android 6.0 及以上 · 开发签名预览版</p></div><a href="downloads/raise-up-android.apk" download>下载 APK <span aria-hidden="true">↓</span></a></li>
+        <li><div><h3>网页部署包</h3><p>用于部署到自己的静态网站。</p></div><a href="downloads/raise-up-web.zip" download>下载 ZIP <span aria-hidden="true">↓</span></a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,4 +1,4 @@
-import { ledgerFiles } from './storage.js'
+import { directoryPickerAvailable, ledgerFiles } from './storage.js'
 import { installBackNavigation } from './navigation.js'
 
 const view = document.querySelector('lynx-view')
@@ -8,6 +8,7 @@ customElements.whenDefined('lynx-view').then(() => {
   view.globalProps = {
     ...view.globalProps,
     chartWheelHint: mouse.matches,
+    directoryPickerAvailable: directoryPickerAvailable(),
     ledgerReference: new URL('./ledger-reference.jsonc', document.baseURI).href,
   }
   mouse.addEventListener('change', event => view.updateGlobalProps({ chartWheelHint: event.matches }))

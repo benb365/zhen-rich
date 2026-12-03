@@ -20,6 +20,9 @@ text {color:#172b47;font-size:14px;}
 .tab-switch-on .tab-switch-knob {transform:translateX(16px);}
 .content {width:100%;padding:17px 12px 22px;}
 .pagehead {justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:12px;}
+.overview-head .actions {width:100%;}
+.settings-gear {width:48px;height:48px;align-items:center;justify-content:center;}
+.settings-gear-icon {font-size:24px;color:#365fa7;}
 .h1 {font-size:25px;font-weight:700;line-height:34px;}
 .h2 {font-size:19px;font-weight:700;line-height:28px;}
 .h3 {font-size:15px;font-weight:700;}
@@ -88,20 +91,6 @@ text {color:#172b47;font-size:14px;}
 .overlay {position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:flex-end;}
 .backdrop {position:absolute;top:0;left:0;right:0;bottom:0;background-color:rgba(23,43,71,.34);}
 .sheet {width:100%;height:100%;background-color:#fff;}
-.settings-pull-hint {
-  position:absolute;top:0;left:0;right:0;align-items:center;pointer-events:none;
-}
-.settings-pull-badge {
-  min-width:112px;height:32px;align-items:center;justify-content:center;
-  border-radius:16px;background-color:#233e63;
-}
-.settings-pull-label {font-size:13px;font-weight:600;color:#fff;}
-.settings-pull-retract {transition:transform 150ms ease-out, opacity 150ms ease-out;}
-.settings-pull-enter {animation:settings-pull-in 230ms ease-out;}
-@keyframes settings-pull-in {
-  from {transform:translateY(-64px);opacity:0;}
-  to {transform:translateY(0px);opacity:1;}
-}
 .sheet-head {position:relative;min-height:52px;padding:4px 80px;justify-content:center;background-color:#fff;border-bottom:1px solid #dce3ed;}
 .sheet-back {position:absolute;top:0;bottom:0;left:8px;width:64px;display:flex;flex-direction:row;align-items:center;justify-content:center;}
 .back-chevron {width:10px;height:10px;border-left:2px solid #365fa7;border-bottom:2px solid #365fa7;transform:rotate(45deg);margin-right:3px;}

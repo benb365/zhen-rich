@@ -8,6 +8,15 @@ let databasePromise
 let current
 let pending = Promise.resolve()
 
+export function directoryPickerAvailable() {
+  const userAgent = navigator.userAgent || ''
+  const harmonyDesktop = /HarmonyOS|OpenHarmony/i.test(userAgent) && /\bPC\b/i.test(userAgent)
+  // iPadOS can identify itself as Macintosh; touch points distinguish it from desktop macOS.
+  const iPadOSDesktop = /Macintosh/i.test(userAgent) && navigator.maxTouchPoints > 1
+  const isMobile = iPadOSDesktop || (!harmonyDesktop && /Android|iPhone|iPad|iPod|Mobile|Tablet|Phone|HarmonyOS|OpenHarmony/i.test(userAgent))
+  return !isMobile && typeof window.showDirectoryPicker === 'function'
+}
+
 function database() {
   if (!databasePromise) databasePromise = new Promise((resolve, reject) => {
     const request = indexedDB.open(databaseName, 1)
@@ -111,7 +120,7 @@ async function save(data) {
 }
 
 async function chooseDir(initial) {
-  if (!window.showDirectoryPicker) throw new Error('此浏览器不支持直接保存到目录。请使用浏览器草稿和导入、导出，或在电脑 Chrome / Edge 的 HTTPS 页面中打开。')
+  if (!directoryPickerAvailable()) throw new Error('此浏览器不支持直接保存到目录。请使用浏览器草稿和导入、导出，或在电脑 Chrome / Edge 的 HTTPS 页面中打开。')
   parseBook(initial)
   const directory = await gesture('继续选择保存 ledger.json 的文件夹。', () =>
     window.showDirectoryPicker({ id: 'raise-up-ledger', mode: 'readwrite' }))

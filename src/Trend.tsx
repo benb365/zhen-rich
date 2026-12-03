@@ -92,8 +92,7 @@ export function Trend({ series, range, onPoint }) {
       prev={bx,by};
     }
   }
-  // Keep gestures that start in the chart out of the overview pull handler.
-  return <view className="chart" catchtouchstart={()=>{}}>
+  return <view>
     <view className="options">{series.map(s=><view className="legend-item" key={s.name}><view className="dot" style={{backgroundColor:s.color}}/><text className="muted small">{s.name}</text></view>)}</view>
     <view className="plot-row"><view className="plot-axis">{grid.map(v=><text key={v} className="axis-label" style={{top:px(y(v)-7)}}>{axisValue(v)}</text>)}</view>
     <view id="trend-plot" className="plot" bindlayoutchange={e=>{const b=e.detail;if(b.width>0)setWidth(b.width);plotLeft.current=b.left;}}

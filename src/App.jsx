@@ -1,4 +1,4 @@
-import { useEffect, useImperativeHandle, useRef, useState } from '@lynx-js/react';
+import { useEffect, useRef, useState } from '@lynx-js/react';
 import { todayDay, replay, materializeDue, removeRecord, removeSchedule } from './ledger.js';
 import { emptyBook, parseBook, validateBook, validDay } from './validate.js';
 import { amount, recordAccount, recordNames, recordText } from './analytics.js';
@@ -15,27 +15,7 @@ const optionalTabs=['equity','loans'];
 const symbols=['◫','▤','≡','◇','⌂'];
 const appName='朕的钱';
 const initialImport = {tab:'paste',text:'',error:'',inputKey:0};
-const settingsPullThreshold = 48;
 
-function pullDistance(start, point) {
-  const dx=(point.clientX??point.x)-(start.clientX??start.x);
-  const dy=(point.clientY??point.y)-(start.clientY??start.y);
-  return dy>Math.abs(dx)*1.4 ? dy : 0;
-}
-
-function SettingsPullHint({distanceRef}) {
-  const [distance,setDistance]=useState(0);
-  // Only the hint redraws while the finger moves. The overview contains the chart.
-  useImperativeHandle(distanceRef,()=>setDistance,[]);
-  const progress=distance/settingsPullThreshold;
-  return <view className={'settings-pull-hint'+(distance===0?' settings-pull-retract':'')}
-    user-interaction-enabled={false} accessibility-elements-hidden={true}
-    style={{opacity:progress,transform:'translateY('+(-36+44*progress)+'px)'}}>
-    <view className="settings-pull-badge"><text className="settings-pull-label">
-      {progress>=1?'松开进入设置':'下拉进入设置'}
-    </text></view>
-  </view>;
-}
 function files(method,...args) {
   return new Promise((resolve,reject)=>{
     const module=NativeModules.LedgerFiles;
@@ -87,17 +67,14 @@ export function App() {
   const [opening,setOpening]=useState(true);
   const [sheets,setSheets]=useState([]), [message,setMessage]=useState(''), [saving,setSaving]=useState(false), [failedRaw,setFailedRaw]=useState(null);
   const [dropdownActive,setDropdownActive]=useState(false);
-  const [settingsEntering,setSettingsEntering]=useState(false);
   const sheet=sheets[sheets.length-1];
   const currentPage=useRef(page), sheetStack=useRef(sheets), expandedRow=useRef(expanded), dismissDropdown=useRef(null);
   const lock=useRef(false), live=useRef(null), day=useRef(''), messageTimer=useRef(null);
-  const overviewScroll=useRef(0), overviewPull=useRef(null), pullHint=useRef(null);
-  const platform=typeof SystemInfo!=='undefined' && String(SystemInfo.platform).toLowerCase();
-  const web=platform==='web', android=platform==='android';
+  const web=typeof SystemInfo!=='undefined' && String(SystemInfo.platform).toLowerCase()==='web';
+  const directoryPickerAvailable=web && lynx.__globalProps.directoryPickerAvailable===true;
   const [savedReference,setSavedReference]=useState('');
   const reference=web?lynx.__globalProps.ledgerReference:savedReference||lynx.__globalProps.guideReferencePath||'ledger-reference.jsonc';
   const guideFlow=ready && (!hasLedger || sheets.some(item=>item.kind==='guide'));
-  const mouse=web && lynx.__globalProps.chartWheelHint===true;
   // The native host reports only the part of the rounded screen inside its content window.
   const safeArea=lynx.__globalProps.hostSafeArea || {};
   const navInsets=web ? {
@@ -162,8 +139,6 @@ export function App() {
     return ()=>{clearInterval(timer);clearTimeout(messageTimer.current);};
   },[]);
   function updateSheets(next) {
-    cancelOverviewPull();
-    setSettingsEntering(false);
     sheetStack.current=next;
     setSheets(next);
   }
@@ -172,8 +147,6 @@ export function App() {
     setExpanded(id);
   }
   function selectPage(next,kind='') {
-    if(next!==currentPage.current)overviewScroll.current=0;
-    cancelOverviewPull();
     currentPage.current=next;
     setPage(next);setInitialKind(kind);expand('');
   }
@@ -188,33 +161,9 @@ export function App() {
     updateSheets([...sheetStack.current,{page:currentPage.current,...contents}]);
   }
   function open(contents){if(!lock.current)pushSheet(contents);}
-  function openSettings(fromPull){
+  function openSettings(){
     if(lock.current || sheetStack.current.length)return;
     pushSheet({kind:'settings'});
-    if(android && fromPull===true)setSettingsEntering(true);
-  }
-  function cancelOverviewPull() {
-    overviewPull.current=null;
-    pullHint.current?.(0);
-  }
-  function startOverviewPull(e) {
-    overviewPull.current=!mouse && overviewScroll.current<=1 && !lock.current && !sheetStack.current.length && !dropdownActive &&
-      e.touches?.length===1 ? e.touches[0] : null;
-  }
-  function moveOverviewPull(e) {
-    if(e.touches?.length!==1){cancelOverviewPull();return;}
-    if(pullHint.current && overviewPull.current){
-      const distance=pullDistance(overviewPull.current,e.touches[0]);
-      pullHint.current(Math.min(settingsPullThreshold,Math.floor(distance)));
-    }
-  }
-  function finishOverviewPull(e) {
-    const start=overviewPull.current, end=e.changedTouches?.[0];
-    cancelOverviewPull();
-    if(!start || !end || e.touches?.length>1 || overviewScroll.current>1)return;
-    // Android can report a different identifier on touchend.
-    if(web && end.identifier!==start.identifier)return;
-    if(pullDistance(start,end)>=settingsPullThreshold)openSettings(true);
   }
   function close(){
     if(lock.current || !sheetStack.current.length)return;
@@ -294,6 +243,7 @@ export function App() {
   const ccys=[...new Set(book.accounts.map(a=>a.currency).filter(Boolean))];
   if(!ccys.length)ccys.push('CNY');
   const name=pages.find(p=>p[0]===page)[1];
+  const showSettingsGear=page==='overview' && !layout.includes('desktop');
   const props={book,currency,open,details,go};
   const selected=sheet?.kind==='details'?replay(book).events.filter(r=>sheet.ids.includes(r.id)).reverse():[];
   const record=selected[0];
@@ -315,7 +265,6 @@ export function App() {
   else if(sheet?.kind==='removeSchedule')heading='删除周期计划';
   else if(sheet?.kind==='mortgageMonth')heading=sheet.row.date+' 月供明细';
   return <view id="dropdown-root" flatten={false} className={'app-shell '+layout}
-    capture-bindtouchstart={page==='overview'?e=>{if(e.touches?.length!==1)cancelOverviewPull();}:undefined}
     bindlayoutchange={e=>{const width=e.detail.width;setLayout(width>=900?'roomy desktop':width>=620?'roomy':'');}}><DropdownProvider dismissRef={dismissDropdown} onActiveChange={setDropdownActive}>
     {opening&&!ready?<view className="content"><text className="muted">正在打开本机账本…</text></view>:guideFlow?<Guide fromSettings={hasLedger} onBack={close} onAI={()=>open({kind:'chat'})}
       onImport={openImport} onManual={()=>open({kind:'account',type:'cash'})} onSample={()=>replacePrompt(seedLedger,'载入示例账本')}
@@ -332,13 +281,12 @@ export function App() {
       </view>
     </view>
     <view className="work">
-      <scroll-view key={page} id={page==='overview'?'overview-scroll':undefined} className="main-scroll" scroll-orientation="vertical"
-        bindscroll={page==='overview'?e=>{overviewScroll.current=e.detail.scrollTop;if(overviewScroll.current>1&&overviewPull.current)cancelOverviewPull();}:undefined}
-        bindtouchstart={page==='overview'?startOverviewPull:undefined} bindtouchmove={page==='overview'?moveOverviewPull:undefined}
-        bindtouchend={page==='overview'?finishOverviewPull:undefined} bindtouchcancel={page==='overview'?cancelOverviewPull:undefined}>
+      <scroll-view key={page} className="main-scroll" scroll-orientation="vertical">
         <view className="content">
-        <view className="pagehead"><view><text className="h1">{name}</text>
+        <view className={showSettingsGear?'pagehead overview-head':'pagehead'}><view><text className="h1">{name}</text>
           <text className="muted">{page==='overview'?'截至 '+todayDay():page==='loans'?'独立记录剩余本金与年利率':page==='records'?'按发生时间倒序排列':''}</text></view>
+          {showSettingsGear&&<view className="settings-gear" accessibility-element accessibility-traits="button" accessibility-label="设置" bindtap={openSettings}>
+            <text className="settings-gear-icon">⚙︎</text></view>}
           {ready&&<view className="actions">{page!=='equity'&&<Choice label="币种" items={ccys.map(c=>[c,c])} value={currency} onChange={v=>{if(v!==currency){expand('');setCurrency(v);}}}/>}
             {page==='overview'&&<><Button onClick={()=>open({kind:'check'})}>核对余额</Button><Button primary onClick={()=>open({kind:'entry',type:'salary'})}>＋ 记一笔</Button></>}
             {page==='accounts'&&<><Button onClick={()=>open({kind:'account',type:'cash'})}>新建账户</Button><Button primary onClick={()=>open({kind:'check'})}>核对余额</Button></>}
@@ -351,11 +299,10 @@ export function App() {
           {page==='overview'?<Overview {...props}/>:page==='accounts'?<Accounts key={initialKind+currency} {...props} initialKind={initialKind} expanded={expanded} setExpanded={expand}/>:page==='records'?<History {...props}/>:page==='equity'?<Equity {...props} expanded={expanded} setExpanded={expand}/>:<Loans {...props}/>}
         </>}
       </view></scroll-view>
-      {android&&page==='overview'&&!sheet&&<SettingsPullHint distanceRef={pullHint}/>}
       <view className="mobile-nav" style={navInsets}>{navigation(true)}</view>
     </view>
     </>}
-    {sheet&&sheet.kind!=='guide'&&<view className="overlay"><view className="backdrop" bindtap={close}/><view className={'sheet'+(guideFlow?' guide-sheet':'')+(settingsEntering?' settings-pull-enter':'')}><view className="sheet-head">
+    {sheet&&sheet.kind!=='guide'&&<view className="overlay"><view className="backdrop" bindtap={close}/><view className={'sheet'+(guideFlow?' guide-sheet':'')}><view className="sheet-head">
       <view className={'sheet-back'+(saving?' disabled':'')} accessibility-element accessibility-traits="button"
         accessibility-label="返回" bindtap={saving?undefined:close}><view className="back-chevron"/><text className="sheet-back-label">返回</text></view>
       <text className="h2 sheet-title" text-maxline="2">{heading}</text>
@@ -371,7 +318,7 @@ export function App() {
         <Info name="当前账本" value={label}/>
         {ready&&<Info name="数据" value={book.accounts.length+' 个项目 · '+book.records.length+' 条记录'}/>}
         <view className="actions">
-          {web&&<Button disabled={saving} onClick={chooseDir}>选择存储目录</Button>}
+          {directoryPickerAvailable&&<Button disabled={saving} onClick={chooseDir}>选择存储目录</Button>}
           {ready?<><Button disabled={saving} onClick={openImport}>导入账本</Button>
             <Button disabled={saving} onClick={()=>exportBook(JSON.stringify(book,null,2))}>导出当前副本</Button>
             <Button disabled={saving} onClick={()=>replacePrompt(emptyBook(),'新建空白账本')}>新建空白账本</Button>
