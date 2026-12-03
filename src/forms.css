@@ -1,0 +1,129 @@
+.lf-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 13px;
+}
+.lf-label {
+  color: #53647c;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+.lf-input, .lf-select {
+  width: 100%;
+  height: 40px;
+  border: 1px solid #cbd6e6;
+  border-radius: 7px;
+  background-color: #ffffff;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+.lf-input {
+  color: #172b47;
+  font-size: 14px;
+}
+.lf-note-input {
+  height: 96px;
+  padding: 8px 10px;
+}
+.project-note-text {
+  margin-bottom: 10px;
+  line-height: 20px;
+  color: #53647c;
+}
+.lf-select, .lf-option, .lf-toggle, .lf-actions, .lf-cancel, .lf-save, .lf-checkbox {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+.lf-select, .lf-option {
+  justify-content: space-between;
+}
+.lf-locked {
+  background-color: #f5f7fb;
+}
+.lf-value, .lf-cancel-text {
+  font-size: 14px;
+  color: #20374f;
+}
+.lf-value {
+  flex-shrink: 1;
+}
+.lf-hint, .lf-arrow, .lf-help {
+  color: #6d7d91;
+}
+.lf-arrow {
+  font-size: 11px;
+  margin-left: 7px;
+}
+.lf-option {
+  min-height: 39px;
+  padding: 8px 10px;
+  background-color: #ffffff;
+}
+.lf-option-on {
+  background-color: #eef4fd;
+}
+.lf-tick {
+  color: #315cad;
+  font-size: 13px;
+}
+.lf-section {
+  padding: 12px 0 3px;
+  margin-bottom: 12px;
+  border-top: 1px solid #dce3ec;
+}
+.lf-name {
+  font-size: 15px;
+  color: #172b47;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.lf-help {
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+.lf-toggle {
+  margin: 3px 0 16px;
+  min-height: 32px;
+}
+.lf-checkbox {
+  width: 19px;
+  height: 19px;
+  justify-content: center;
+  border: 1px solid #afbed2;
+  border-radius: 4px;
+  margin-right: 8px;
+}
+.lf-checked, .lf-save {
+  background-color: #365fa7;
+}
+.lf-checkmark, .lf-save-text {
+  font-size: 14px;
+  color: #ffffff;
+}
+.lf-bottom {
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+.lf-error {
+  color: #a53531;
+  background-color: #fcf0ef;
+  border-radius: 7px;
+  font-size: 13px;
+  padding: 9px 10px;
+  margin-bottom: 10px;
+}
+.lf-actions {
+  justify-content: flex-end;
+}
+.lf-cancel, .lf-save {
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 16px;
+  border-radius: 7px;
+}
+.lf-cancel {
+  border: 1px solid #cbd6e6;
+  margin-right: 8px;
+  background-color: #ffffff;
+}

@@ -1,0 +1,68 @@
+// 帮用户完成一次资产盘点，并在对话中给出可以复制到「朕的钱」的账本 JSON。
+// 从空账本开始。下面是虚构示例，写入用户账本的项目、数字和计划都应来自用户。
+//
+// 1. 先问“你想从哪天开始记？那天有哪些想跟踪的资产或贷款，各有多少、是什么币种？”
+//    用户已给的信息直接整理。只追问影响入账的歧义，用户没提到的类别就跳过。
+// 2. 先给一张盘点表，列出日期、项目、数值和单位。估算标明“约”，缺项标明“待补”。
+//    只有用户主动提供历史或计划时才补录，并和盘点表一起核对。
+// 3. 请用户核对清单并确认本次录入完毕。如果还有补充或更正，更新清单后再请用户确认。
+// 4. 用户确认录入完毕后，核对数值和账户引用，在回复中用一个标记为 json 的代码块给出完整账本。
+//    代码块内只放可直接解析的标准 JSON。省略注释，保留全部已确认的账户、记录和计划。
+//    在代码块外提醒用户复制块内全文，到「粘贴 JSON」页核对并导入。
+{
+  "formatVersion": "0.4",
+  // accounts、schedules、records 都要保留，空列表填 []。
+  // 各列表内的 id 是唯一、稳定的字符串。引用填写对应的 id，账户名称可以用昵称。
+  "accounts": [
+    // 活期按账户和币种分开。币种用三位大写代码。若银行总资产含理财，先确认活期部分。
+    { "id": "cash-cny", "kind": "cash", "name": "示例｜人民币活期", "institution": "虚构银行甲", "currency": "CNY" },
+    { "id": "cash-usd", "kind": "cash", "name": "示例｜美元活期", "institution": "虚构银行甲", "currency": "USD" },
+    { "id": "cash-wallet", "kind": "cash", "name": "示例｜备用人民币活期", "institution": "虚构银行乙", "currency": "CNY" },
+    // 定期存款和理财按产品建项，category 写产品种类。证券按账户记总值，已含的现金和持仓只算一次。
+    { "id": "fund", "kind": "investment", "name": "示例｜稳健理财", "institution": "虚构银行甲", "category": "银行理财", "currency": "CNY" },
+    { "id": "broker", "kind": "investment", "name": "示例｜证券账户", "institution": "虚构券商乙", "category": "stock", "currency": "CNY" },
+    { "id": "company-stock", "kind": "private_equity", "name": "示例｜星河科技" },
+    // 需要房贷预测时再填 mortgage，确认首期前本金、年利率、首个还款日、期数及还款方式。
+    // equal_payment 表示等额本息，equal_principal 表示等额本金。使用预测的贷款不能同时设周期还本计划。
+    { "id": "mortgage", "kind": "loan", "name": "示例｜房贷（预测）", "institution": "虚构银行丁", "currency": "CNY", "mortgage": { "principal": "300000.00", "annualRatePct": "3.25", "firstDue": "2026-04-30", "termMonths": 240, "method": "equal_payment" } },
+    { "id": "personal-loan", "kind": "loan", "name": "示例｜普通借款（周期还本）", "institution": "虚构机构戊", "currency": "CNY" }
+  ],
+  "schedules": [
+    // 计划仅支持内部股归属和贷款还本。需要起止日期、首个到期日、正整数月间隔和每期股数或本金。
+    // 从尚未计入盘点的第一期开始，到期流水由软件生成。若只知“以后每季度归属”，先记到账户 note。
+    { "id": "vest-quarterly", "type": "vest", "account": "company-stock", "startDate": "2026-01-01", "firstDue": "2026-01-31", "endDate": "2026-12-31", "intervalMonths": 3, "amount": "10" },
+    { "id": "loan-monthly", "type": "loan_payment", "account": "personal-loan", "startDate": "2026-01-01", "firstDue": "2026-01-31", "endDate": "2026-03-31", "intervalMonths": 1, "amount": "500" }
+  ],
+  "records": [
+    // 期初盘点记录当日状态。金额、股数、利率和汇率用十进制字符串。只有核实为零才填 "0"。
+    // 用户确认采用估算值时，在该笔 note 写明“估算”。缺少必填信息时先列为待补，可选字段未知就省略。
+    // at 用本地时间 YYYY-MM-DDTHH:mm。仅知日期时，在盘点表说明拟用的时间，同日有流水时核清先后。
+    { "id": "opening-cny", "type": "balance", "at": "2026-01-01T09:00", "account": "cash-cny", "amount": "50000.00", "note": "期初盘点：人民币活期" },
+    { "id": "opening-usd", "type": "balance", "at": "2026-01-01T09:00", "account": "cash-usd", "amount": "2000.00", "note": "期初盘点：美元活期" },
+    { "id": "opening-wallet", "type": "balance", "at": "2026-01-01T09:00", "account": "cash-wallet", "amount": "0", "note": "备用账户已核实为空" },
+    { "id": "opening-fund", "type": "balance", "at": "2026-01-01T09:00", "account": "fund", "amount": "10000.00", "note": "期初盘点：理财估值" },
+    { "id": "opening-broker", "type": "balance", "at": "2026-01-01T09:00", "account": "broker", "amount": "20000.00", "note": "期初盘点：证券账户总值" },
+    // 内部股按公司盘点。先确认已归属股数，待归属股数未知就省略。每股报价另记币种和报价日的 00:00。
+    { "id": "opening-equity", "type": "equity_balance", "at": "2026-01-01T09:00", "account": "company-stock", "vestedShares": "100", "unvestedShares": "30", "note": "期初盘点：已归属与待归属股数" },
+    { "id": "opening-price", "type": "equity_price", "at": "2026-01-01T00:00", "account": "company-stock", "price": "12.50", "currency": "USD", "note": "期初盘点：每股报价" },
+    // 贷款盘点需要剩余本金和年利率，3.25% 写 "3.25"。利率未知时，可先把已知本金和日期记在账户 note。
+    { "id": "opening-mortgage", "type": "loan_balance", "at": "2026-01-01T09:00", "account": "mortgage", "principal": "300000.00", "annualRatePct": "3.25", "note": "期初盘点：房贷本金" },
+    { "id": "opening-personal-loan", "type": "loan_balance", "at": "2026-01-01T09:00", "account": "personal-loan", "principal": "2000.00", "annualRatePct": "0", "note": "期初盘点：普通借款本金" },
+    // 以下展示后续流水。只建期初盘点时，到上面的状态记录即可。
+    // 补录历史用实际发生时间。流水金额和变动股数取正数，方向由 type 决定。
+    // 转账、换汇、投资买卖各用一条记录关联两端。换汇 rate 表示换入 1 单位需要多少换出币种。
+    { "id": "salary-jan", "type": "salary", "at": "2026-01-05T09:00", "cashAccount": "cash-cny", "amount": "18000.00", "note": "后续流水：一月工资" },
+    { "id": "expense-jan", "type": "expense", "at": "2026-01-08T12:30", "cashAccount": "cash-cny", "amount": "120.00", "note": "后续流水：午餐" },
+    { "id": "transfer-jan", "type": "transfer", "at": "2026-01-10T10:00", "from": "cash-cny", "to": "cash-wallet", "amount": "3000.00", "note": "后续流水：人民币账户间转账" },
+    { "id": "buy-fund", "type": "buy", "at": "2026-01-12T10:00", "account": "fund", "cashAccount": "cash-cny", "amount": "5000.00", "note": "后续流水：买入理财" },
+    { "id": "buy-stock", "type": "buy", "at": "2026-01-15T10:00", "account": "broker", "cashAccount": "cash-cny", "amount": "4000.00", "note": "从银行卡转入证券账户" },
+    { "id": "fx-jan", "type": "fx", "at": "2026-01-18T10:00", "from": "cash-cny", "to": "cash-usd", "fromAmount": "710.00", "toAmount": "100.00", "rate": "7.10", "note": "后续流水：人民币换美元" },
+    { "id": "grant-jan", "type": "grant", "at": "2026-01-20T09:00", "account": "company-stock", "shares": "20", "note": "后续流水：新增授予" },
+    // 这是软件生成过的一期。scheduleId 和 dueOn 标识同一计划的同一期。loan_payment 只记偿还的本金。
+    { "id": "vest-jan", "type": "vest", "at": "2026-01-31T00:00", "account": "company-stock", "shares": "10", "scheduleId": "vest-quarterly", "dueOn": "2026-01-31", "note": "计划生成：一月归属一期" },
+    { "id": "loan-payment-jan", "type": "loan_payment", "at": "2026-01-31T00:00", "account": "personal-loan", "amount": "500", "scheduleId": "loan-monthly", "dueOn": "2026-01-31", "note": "计划生成：一月还本一期" },
+    { "id": "payout-fund", "type": "payout", "at": "2026-02-02T09:00", "account": "fund", "cashAccount": "cash-cny", "amount": "80.00", "note": "后续流水：理财现金分红" },
+    { "id": "redeem-fund", "type": "redeem", "at": "2026-02-05T09:00", "account": "fund", "cashAccount": "cash-cny", "amount": "1000.00", "note": "后续流水：部分赎回" },
+    { "id": "cash-check-feb", "type": "balance", "at": "2026-02-28T20:00", "account": "cash-cny", "amount": "56150.00", "note": "月底盘点，比推算余额少 100 元" }
+  ]
+}

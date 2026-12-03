@@ -1,0 +1,4146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <title>朕的钱 · 交互设计稿</title>
+    <link rel="icon" href="../assets/brand/favicon-32.png" type="image/png">
+    <style>
+      :root {
+        --ink: var(--navy);
+        --muted: #65738a;
+        --line: #dce3ed;
+        --paper: #f2f5fa;
+        --white: #fff;
+        --navy: #172b47;
+        --primary: #365fa7;
+        --hero: #e8eef8;
+        --shadow: 0 12px 40px #172b4712;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font: 14px/1.55 "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      button {
+        border: 0;
+        background: none;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible,
+      a:focus-visible,
+      canvas:focus-visible {
+        outline: 3px solid var(--primary);
+        outline-offset: 3px;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      button svg,
+      .icon svg,
+      svg.glyph {
+        width: 18px;
+        height: 18px;
+        display: inline-block;
+        vertical-align: middle;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.65;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      svg.glyph {
+        flex: none;
+      }
+      .nums,
+      .k-value,
+      .amount,
+      .chart-value {
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.02em;
+      }
+      .frame {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 214px minmax(0, 1fr);
+      }
+      aside {
+        position: sticky;
+        top: 0;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        padding: 37px 16px 20px;
+        background: var(--navy);
+        color: #e4eaf4;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 22px;
+        font-weight: 720;
+        letter-spacing: 0.04em;
+        padding: 0 11px 47px;
+      }
+      .brandmark {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        flex: none;
+      }
+      .navlabel {
+        color: #a9b8cf;
+        font-size: 11px;
+        letter-spacing: 0.13em;
+        padding: 0 13px 8px;
+        margin-top: 24px;
+      }
+      .navlabel:first-of-type {
+        margin-top: 0;
+      }
+      .nav-item {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        line-height: 1;
+        padding: 14px 13px;
+        font-size: 14px;
+        margin-bottom: 4px;
+        border-radius: 8px;
+        color: #d2dbea;
+        text-align: left;
+      }
+      .nav-item:hover {
+        background: #ffffff0c;
+      }
+      .nav-item.on {
+        background: #dce6f5;
+        color: var(--navy);
+        font-weight: 650;
+      }
+      .nav-item.on svg {
+        stroke-width: 2;
+      }
+      .sidefile {
+        margin-top: auto;
+        padding-top: 20px;
+        border-top: 1px solid #ffffff29;
+      }
+      .filebutton {
+        display: flex;
+        align-items: center;
+        text-align: left;
+        width: 100%;
+        gap: 10px;
+        color: #e4eaf4;
+        padding: 8px;
+      }
+      .filebutton small {
+        display: block;
+        color: #a9b8cf;
+        font-size: 11px;
+      }
+      .filebutton .filetail {
+        margin-left: auto;
+      }
+      .shell {
+        min-width: 0;
+      }
+      .topbar {
+        padding: 0 clamp(20px, 3.5vw, 58px);
+        height: 60px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--white);
+      }
+      .crumb,
+      .status,
+      .inline,
+      .toolbar,
+      .rowbtn,
+      .legend,
+      .panel-actions,
+      .chart-options {
+        display: flex;
+        align-items: center;
+      }
+      .crumb {
+        gap: 10px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .crumb b {
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .status {
+        gap: 7px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .status i {
+        width: 7px;
+        height: 7px;
+        background: #16825d;
+        border-radius: 50%;
+      }
+      .mobilebrand {
+        display: none;
+      }
+      main {
+        width: 100%;
+        max-width: 1500px;
+        margin: auto;
+        padding: 29px clamp(20px, 3.5vw, 58px) 55px;
+      }
+      .pagehead {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+      .pagehead h1 {
+        font-size: clamp(27px, 2.4vw, 37px);
+        line-height: 1.25;
+        letter-spacing: -0.045em;
+      }
+      .subtle,
+      .pagehead p {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .pagehead p {
+        margin-top: 6px;
+        letter-spacing: 0.025em;
+      }
+      .toolbar,
+      .rowbtn,
+      .chart-options {
+        gap: 8px;
+      }
+      .primary,
+      .secondary,
+      .smallbtn,
+      .select,
+      .roundbtn,
+      .segment button,
+      .linkbtn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        white-space: nowrap;
+      }
+      .primary,
+      .secondary,
+      .select,
+      .smallbtn,
+      .roundbtn {
+        border-radius: 8px;
+        font-weight: 560;
+      }
+      .primary {
+        background: var(--primary);
+        color: white;
+        padding: 10px 17px;
+      }
+      .primary:hover {
+        background: #294d88;
+      }
+      .secondary,
+      .select,
+      .smallbtn,
+      .roundbtn {
+        border: 1px solid var(--line);
+        background: white;
+      }
+      .secondary {
+        padding: 9px 13px;
+      }
+      .secondary:hover,
+      .select:hover,
+      .smallbtn:hover,
+      .roundbtn:hover {
+        background: var(--paper);
+      }
+      .smallbtn,
+      .select {
+        font-size: 12px;
+        padding: 6px 9px;
+      }
+      .select {
+        max-width: 100%;
+      }
+      .roundbtn {
+        width: 34px;
+        height: 34px;
+      }
+      .linkbtn {
+        color: var(--primary);
+        font-weight: 590;
+        padding: 4px;
+        font-size: 12px;
+      }
+      .linkbtn:hover {
+        text-decoration: underline;
+      }
+      .hero .pos {
+        color: #ae3848;
+      }
+      .hero .neg {
+        color: #14704f;
+      }
+      .hero {
+        background: var(--hero);
+        border: 1px solid #d8e1ef;
+        border-radius: 16px;
+        display: grid;
+        grid-template-columns: 1.25fr 0.88fr 0.88fr;
+        align-items: center;
+        padding: 24px 28px;
+        margin-bottom: 18px;
+        gap: 22px;
+      }
+      .k-title {
+        font-size: 13px;
+        font-weight: 570;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        color: #344967;
+      }
+      .unit-pill {
+        border: 1px solid #c1cfe2;
+        border-radius: 5px;
+        padding: 0 5px;
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 17px;
+      }
+      .k-value {
+        font-size: clamp(23px, 2.2vw, 36px);
+        font-weight: 620;
+        line-height: 1.25;
+        white-space: nowrap;
+        margin: 8px 0 5px;
+        letter-spacing: -0.045em;
+      }
+      .k-value.large {
+        font-size: clamp(35px, 3.4vw, 54px);
+        margin-top: 5px;
+      }
+      .k-value .symbol {
+        font-size: 0.6em;
+        vertical-align: 0.12em;
+        margin-right: 3px;
+      }
+      .k-value .decimal {
+        font-size: 0.54em;
+        letter-spacing: -0.035em;
+      }
+      .k-note {
+        color: #53647c;
+        font-size: 11px;
+      }
+      .metric.side {
+        border-left: 1px solid #cbd6e6;
+        padding-left: clamp(16px, 2.6vw, 40px);
+      }
+      .dashboard {
+        display: grid;
+        grid-template-columns: minmax(0, 1.95fr) minmax(245px, 0.97fr);
+        gap: 18px;
+        align-items: stretch;
+      }
+      .card {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        padding: 21px 22px;
+        min-width: 0;
+      }
+      .card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 17px;
+      }
+      .card h2,
+      .sheet h2 {
+        font-size: 18px;
+        line-height: 1.4;
+        letter-spacing: -0.035em;
+      }
+      .card h3 {
+        font-size: 14px;
+      }
+      .sectiongap {
+        margin-top: 18px;
+      }
+      .segment {
+        display: inline-flex;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 2px;
+        max-width: 100%;
+      }
+      .segment button {
+        font-size: 12px;
+        padding: 5px 11px;
+        color: var(--muted);
+        line-height: 1.5;
+        border-radius: 6px;
+      }
+      .segment button.on {
+        background: white;
+        box-shadow: 0 1px 4px #172b471b;
+        color: var(--primary);
+        font-weight: 650;
+      }
+      .chart-controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      .graph {
+        position: relative;
+        width: 100%;
+        height: 185px;
+        margin-top: 5px;
+      }
+      .graph canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: pan-y;
+      }
+      .graph canvas.can-pan {
+        cursor: grab;
+      }
+      .graph canvas.panning {
+        cursor: grabbing;
+      }
+      .plot-tip {
+        display: none;
+        position: absolute;
+        z-index: 2;
+        pointer-events: none;
+        border-radius: 6px;
+        background: var(--navy);
+        color: white;
+        padding: 5px 8px;
+        font-size: 11px;
+        box-shadow: var(--shadow);
+      }
+      .legend {
+        gap: 13px;
+        flex-wrap: wrap;
+        color: var(--muted);
+        font-size: 11px;
+        margin: 6px 0;
+      }
+      .legend span,
+      .cat-label {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        display: inline-block;
+        flex: none;
+      }
+      .chart-footer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        margin-top: 7px;
+        color: var(--muted);
+        min-height: 18px;
+        font-size: 11px;
+      }
+      .chart-pointer-hint {
+        display: none;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .chart-range {
+          display: none;
+        }
+        .chart-pointer-hint {
+          display: inline;
+        }
+      }
+      .ringbox {
+        display: grid;
+        place-items: center;
+        padding: 0 0 11px;
+      }
+      .ring {
+        width: 126px;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        padding: 17px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .ringcore {
+        background: white;
+        border-radius: 50%;
+        width: 100%;
+        height: 100%;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        line-height: 1.25;
+      }
+      .ringcore strong {
+        font: 600 27px/1.1 "Inter", sans-serif;
+      }
+      .ringcore small {
+        font-size: 10px;
+        color: var(--muted);
+        margin-top: 5px;
+      }
+      .allocation {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 7px 0;
+        border-bottom: 1px solid #edf1f6;
+        font-size: 12px;
+      }
+      .allocation:last-child {
+        border-bottom: 0;
+      }
+      .allocation .share {
+        font-size: 11px;
+        color: var(--muted);
+        margin-left: 7px;
+      }
+      .table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 13px;
+      }
+      .table th {
+        font-size: 11px;
+        color: var(--muted);
+        font-weight: 520;
+        border-bottom: 1px solid var(--line);
+        padding: 0 7px 8px;
+      }
+      .table td {
+        padding: 12px 7px;
+        border-bottom: 1px solid #edf1f6;
+      }
+      .table tr:last-child td {
+        border-bottom: 0;
+      }
+      .table tr.click {
+        cursor: pointer;
+      }
+      .table tr.click:hover {
+        background: #f7f9fc;
+      }
+      .table th:last-child,
+      .table td:last-child {
+        text-align: right;
+      }
+      .cellname {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 580;
+      }
+      .cellname small {
+        display: block;
+        color: var(--muted);
+        font-weight: 400;
+        font-size: 11px;
+      }
+      .cell-icon {
+        height: 32px;
+        width: 32px;
+        border-radius: 9px;
+        background: #eaf0fa;
+        color: var(--primary);
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      .cell-icon.alt {
+        background: #f5f0e4;
+        color: #8b6c36;
+      }
+      .cell-icon.gray {
+        background: #edf0f4;
+        color: #68778e;
+      }
+      .cell-icon .glyph {
+        width: 15px;
+        height: 15px;
+      }
+      .tablewrap {
+        overflow: auto;
+      }
+      .empty {
+        padding: 24px;
+        text-align: center;
+        color: var(--muted);
+      }
+      .filterrow {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 0 0 14px;
+      }
+      .info-list {
+        display: grid;
+        gap: 1px;
+      }
+      .info-line {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        border-bottom: 1px solid var(--line);
+        padding: 10px 0;
+      }
+      .info-line span:first-child {
+        color: var(--muted);
+      }
+      .info-line strong {
+        text-align: right;
+        font-weight: 590;
+      }
+      .loan-metrics {
+        display: flex;
+        gap: 40px;
+        align-items: center;
+        padding: 10px 0 16px;
+      }
+      .bignum {
+        font-size: 31px;
+        font-weight: 630;
+        letter-spacing: -0.04em;
+      }
+      .mobilebar {
+        display: none;
+      }
+      .shade {
+        position: fixed;
+        inset: 0;
+        background: #172b4750;
+        z-index: 9;
+        display: flex;
+        justify-content: flex-end;
+      }
+      .shade[hidden],
+      .stack[hidden] {
+        display: none;
+      }
+      .sheet {
+        background: var(--white);
+        width: min(100%, 462px);
+        height: 100%;
+        overflow: auto;
+        box-shadow: -12px 0 45px #172b4720;
+        padding: 22px;
+      }
+      .sheethead {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+      .stack {
+        display: grid;
+        gap: 14px;
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        font-size: 12px;
+        color: #53647c;
+      }
+      .field input,
+      .field select,
+      .field textarea,
+      .form-grid input,
+      .form-grid select,
+      .sheet input:not([type="checkbox"]),
+      .sheet select,
+      .sheet textarea {
+        width: 100%;
+        padding: 9px 10px;
+        border: 1px solid #cbd6e6;
+        border-radius: 7px;
+        background: white;
+        color: var(--ink);
+        font-size: 14px;
+        min-width: 0;
+      }
+      .field.full,
+      .full {
+        grid-column: 1/-1;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .panel-actions {
+        gap: 8px;
+        justify-content: flex-end;
+        margin-top: 20px;
+        flex-wrap: wrap;
+      }
+      .check-row {
+        padding: 9px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .alert,
+      .notice {
+        border-radius: 8px;
+        background: #eaf0fa;
+        color: #344967;
+        padding: 10px 12px;
+        font-size: 12px;
+      }
+      .file-option {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-align: left;
+        width: 100%;
+        padding: 13px;
+        border: 1px solid var(--line);
+        background: white;
+        border-radius: 9px;
+      }
+      .file-option small {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .file-option strong {
+        font-size: 14px;
+      }
+      .file-option:hover {
+        border-color: #a9bbd8;
+      }
+      .toast {
+        position: fixed;
+        bottom: 25px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 20;
+        background: var(--navy);
+        color: white;
+        border-radius: 9px;
+        padding: 9px 17px;
+        box-shadow: var(--shadow);
+        font-size: 13px;
+        max-width: 90vw;
+        text-align: center;
+      }
+      .toast:empty {
+        display: none;
+      }
+      .mobile-only {
+        display: none;
+      }
+      @media (min-width: 1550px) {
+        .graph {
+          height: 230px;
+        }
+        .ring {
+          width: 150px;
+        }
+      }
+      @media (max-width: 1150px) {
+        .frame {
+          grid-template-columns: 178px minmax(0, 1fr);
+        }
+        aside {
+          padding-inline: 11px;
+        }
+        .card {
+          padding: 17px;
+        }
+        .dashboard {
+          grid-template-columns: minmax(0, 1.75fr) minmax(205px, 0.9fr);
+        }
+        .hero {
+          gap: 12px;
+          padding: 21px;
+        }
+        .metric.side {
+          padding-left: 15px;
+        }
+        .chart-controls .segment button {
+          padding: 5px 8px;
+        }
+      }
+      @media (max-width: 890px) {
+        .frame {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        aside {
+          display: none;
+        }
+        .mobilebar {
+          display: flex;
+          position: fixed;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          z-index: 5;
+          background: var(--white);
+          border-top: 1px solid var(--line);
+          padding: 4px max(12px, env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+          justify-content: space-around;
+        }
+        .mobilebar button {
+          flex: 1;
+          display: grid;
+          justify-items: center;
+          gap: 2px;
+          font-size: 10px;
+          padding: 5px 0;
+          color: var(--muted);
+        }
+        .mobilebar button.on {
+          color: var(--primary);
+          font-weight: 700;
+        }
+        .mobilebrand {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+          color: var(--navy);
+          font-weight: 700;
+        }
+        .mobilebrand .brandmark {
+          height: 26px;
+          width: 26px;
+          border-radius: 6px;
+        }
+        .crumb {
+          display: none;
+        }
+        .topbar {
+          height: 48px;
+        }
+        .topbar .status {
+          cursor: pointer;
+        }
+        main {
+          padding-bottom: 100px;
+        }
+        .toast {
+          bottom: 77px;
+        }
+        .desktop-only {
+          display: none !important;
+        }
+        .mobile-only {
+          display: initial;
+        }
+        .shade {
+          z-index: 10;
+        }
+      }
+      @media (max-width: 680px) {
+        .topbar {
+          padding-inline: 16px;
+        }
+        .pagehead {
+          align-items: flex-start;
+          margin-bottom: 16px;
+          flex-wrap: wrap;
+          gap: 9px;
+        }
+        .pagehead h1 {
+          font-size: 28px;
+        }
+        .pagehead p {
+          font-size: 11px;
+        }
+        .pagehead .toolbar {
+          gap: 5px;
+          flex-wrap: wrap;
+        }
+        .toolbar .primary,
+        .toolbar .secondary {
+          padding: 7px 9px;
+          font-size: 12px;
+        }
+        .toolbar .glyph {
+          width: 15px;
+          height: 15px;
+        }
+        .toolbar .select {
+          font-size: 11px;
+          padding: 6px;
+        }
+        .status {
+          font-size: 11px;
+        }
+        main {
+          padding: 18px 13px 90px;
+        }
+        .hero {
+          grid-template-columns: 1fr 1fr;
+          gap: 11px 0;
+          padding: 17px 19px;
+          border-radius: 13px;
+          margin-bottom: 12px;
+        }
+        .metric:first-child {
+          grid-column: 1/-1;
+        }
+        .k-value.large {
+          font-size: 41px;
+        }
+        .k-value {
+          font-size: 21px;
+          margin: 5px 0 1px;
+        }
+        .k-title {
+          font-size: 11px;
+        }
+        .metric.side {
+          border-left: 0;
+          border-top: 1px solid #cbd6e6;
+          padding: 10px 0 0;
+        }
+        .metric.side:last-child {
+          padding-left: 13px;
+        }
+        .k-note {
+          font-size: 10px;
+        }
+        .dashboard {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        .card {
+          border-radius: 12px;
+          padding: 15px;
+        }
+        .card h2 {
+          font-size: 17px;
+        }
+        .card-head {
+          margin-bottom: 12px;
+        }
+        .chart-controls {
+          gap: 6px;
+        }
+        .segment button {
+          font-size: 11px;
+          padding: 5px 7px;
+        }
+        .chart-options .select {
+          padding: 4px 4px;
+          font-size: 11px;
+        }
+        .chart-options {
+          gap: 4px;
+        }
+        .graph {
+          height: 177px;
+        }
+        .sectiongap {
+          margin-top: 12px;
+        }
+        .allocinner {
+          display: grid;
+          grid-template-columns: 94px 1fr;
+          gap: 16px;
+          align-items: center;
+        }
+        .ringbox {
+          padding: 0;
+        }
+        .ring {
+          width: 90px;
+          padding: 12px;
+        }
+        .ringcore strong {
+          font-size: 22px;
+        }
+        .allocation {
+          padding: 6px 0;
+        }
+        .table .hide-sm {
+          display: none;
+        }
+        .table td {
+          padding: 10px 3px;
+        }
+        .table th {
+          padding-inline: 3px;
+        }
+        .table {
+          font-size: 12px;
+        }
+        .cellname {
+          gap: 6px;
+        }
+        .cell-icon {
+          width: 27px;
+          height: 27px;
+        }
+        .sheet {
+          align-self: flex-end;
+          width: 100%;
+          height: auto;
+          max-height: 93dvh;
+          border-radius: 18px 18px 0 0;
+          padding: 18px 16px calc(20px + env(safe-area-inset-bottom));
+        }
+        .shade {
+          align-items: flex-end;
+        }
+        .loan-metrics {
+          gap: 20px;
+        }
+        .form-grid {
+          gap: 9px;
+        }
+        .loan-metrics .bignum {
+          font-size: 24px;
+        }
+      }
+      @media (max-width: 380px) {
+        .pagehead .toolbar {
+          width: 100%;
+        }
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+        .allocinner {
+          gap: 8px;
+        }
+      }
+      .planrow {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        padding: 10px 0;
+        border-top: 1px solid var(--line);
+      }
+      .planrow strong {
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .equity-company > summary::-webkit-details-marker {
+        display: none;
+      }
+      .equity-company > summary:focus-visible {
+        outline: 3px solid var(--primary);
+        outline-offset: -3px;
+      }
+      .equity-list.card {
+        padding: 0;
+      }
+      .equity-company + .equity-company {
+        border-top: 1px solid var(--line);
+      }
+      .equity-company > summary {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)) auto;
+        align-items: start;
+        gap: 9px;
+        padding: 14px clamp(14px, 2vw, 20px);
+        border-radius: 8px;
+        list-style: none;
+        cursor: pointer;
+        overflow-wrap: anywhere;
+      }
+      .equity-company > summary:hover,
+      .equity-company[open] > summary {
+        background: var(--paper);
+      }
+      .equity-company[open] > summary .glyph {
+        transform: rotate(180deg);
+      }
+      .equity-company > summary .glyph {
+        align-self: center;
+      }
+      .equity-company > summary .subtle {
+        display: block;
+      }
+      .equity-company > summary .nums {
+        text-align: right;
+      }
+      .equity-detail {
+        padding: 0 clamp(14px, 2vw, 20px) 14px;
+      }
+      .equity-detail > section {
+        margin-top: 0;
+        padding: 14px 0 0;
+        border: 0;
+        border-radius: 0;
+      }
+      .equity-detail > section + section {
+        margin-top: 14px;
+        border-top: 1px solid var(--line);
+      }
+      .equity-detail .card-head {
+        flex-wrap: wrap;
+      }
+      @media (max-width: 540px) {
+        .equity-company > summary {
+          grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+          row-gap: 8px;
+        }
+        .equity-company > summary .nums {
+          text-align: left;
+        }
+        .equity-company > summary .glyph {
+          grid-column: 3;
+          grid-row: 1 / span 2;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <aside id="sidebar"></aside>
+      <div class="shell">
+        <header class="topbar" id="top"></header>
+        <main id="main"></main>
+      </div>
+    </div>
+    <nav class="mobilebar" id="mobile" aria-label="移动导航"></nav>
+    <div class="shade" id="shade" hidden>
+      <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+        <div class="sheethead">
+          <h2 id="sheetTitle"></h2>
+          <button class="roundbtn" aria-label="关闭" onclick="closeSheet()">×</button>
+        </div>
+        <div id="sheetBody"></div>
+      </section>
+    </div>
+    <div role="status" class="toast" id="toast"></div>
+    <script>
+      // Demo ledger and replay logic for the local raise-up prototype.
+      const ledgerVersion = "0.4";
+      const seedLedger = {
+        formatVersion: ledgerVersion,
+        accounts: [
+          { id: "cmb", kind: "cash", name: "招行活期", institution: "招商银行", currency: "CNY" },
+          { id: "icbc", kind: "cash", name: "工行活期", institution: "工商银行", currency: "CNY" },
+          { id: "abc", kind: "cash", name: "农行活期", institution: "农业银行", currency: "CNY" },
+          { id: "cmb-usd", kind: "cash", name: "招行美元", institution: "招商银行", currency: "USD" },
+          {
+            id: "cmb-wealth",
+            kind: "investment",
+            name: "招行稳健理财",
+            institution: "招商银行",
+            currency: "CNY",
+            category: "固收理财",
+          },
+          {
+            id: "icbc-wealth",
+            kind: "investment",
+            name: "工行短债理财",
+            institution: "工商银行",
+            currency: "CNY",
+            category: "短债理财",
+          },
+          {
+            id: "broker",
+            kind: "investment",
+            name: "华泰证券",
+            institution: "华泰证券",
+            currency: "CNY",
+            category: "stock",
+          },
+          {
+            id: "usd-wealth",
+            kind: "investment",
+            name: "美元稳健理财",
+            institution: "招商银行",
+            currency: "USD",
+            category: "外币理财",
+          },
+          { id: "equity", kind: "private_equity", name: "青岚科技", institution: "青岚科技" },
+          { id: "equity-b", kind: "private_equity", name: "松原数据", institution: "松原数据" },
+          { id: "mortgage", kind: "loan", name: "住房贷款", institution: "工商银行", currency: "CNY" },
+        ],
+        records: [],
+        schedules: [
+          {
+            id: "plan-equity",
+            type: "vest",
+            account: "equity-b",
+            startDate: "2026-01-01",
+            endDate: "2026-12-31",
+            firstDue: "2026-03-31",
+            intervalMonths: 3,
+            amount: "100",
+          },
+          {
+            id: "plan-loan",
+            type: "loan_payment",
+            account: "mortgage",
+            startDate: "2026-01-01",
+            endDate: "2026-12-31",
+            firstDue: "2026-01-31",
+            intervalMonths: 1,
+            amount: "3500",
+          },
+        ],
+      };
+
+      const _r = (id, type, at, fields, note) => ({
+        id,
+        type,
+        at,
+        ...fields,
+        ...(note ? { note } : {}),
+      });
+      const _records = [
+        _r("b-cmb-25", "balance", "2025-11-01T09:00", { account: "cmb", amount: "180000" }),
+        _r("b-icbc-25", "balance", "2025-11-01T09:01", { account: "icbc", amount: "95000" }),
+        _r("b-abc-25", "balance", "2025-11-01T09:02", { account: "abc", amount: "62000" }),
+        _r("b-usd-25", "balance", "2025-11-01T09:03", { account: "cmb-usd", amount: "1200" }),
+        _r("b-w1-25", "balance", "2025-11-01T09:04", { account: "cmb-wealth", amount: "78000" }),
+        _r("b-w2-25", "balance", "2025-11-01T09:05", { account: "icbc-wealth", amount: "46000" }),
+        _r("b-stock-25", "balance", "2025-11-01T09:06", { account: "broker", amount: "110000" }),
+        _r("b-uw-25", "balance", "2025-11-01T09:07", { account: "usd-wealth", amount: "3000" }),
+        _r("b-eq-25", "equity_balance", "2025-11-01T09:08", {
+          account: "equity",
+          vestedShares: "2400",
+          unvestedShares: "7200",
+        }),
+        _r("b-loan-25", "loan_balance", "2025-11-01T09:09", {
+          account: "mortgage",
+          principal: "680000",
+          annualRatePct: "3.25",
+        }),
+        _r("salary-25-11", "salary", "2025-11-28T09:00", { cashAccount: "cmb", amount: "32000" }),
+        _r(
+          "expense-25-11",
+          "expense",
+          "2025-11-28T20:00",
+          { cashAccount: "cmb", amount: "6800" },
+          "日常消费"
+        ),
+        _r("buy-25-11", "buy", "2025-11-29T10:00", {
+          account: "cmb-wealth",
+          cashAccount: "cmb",
+          amount: "10000",
+        }),
+        _r("bal-cmb-25-11", "balance", "2025-11-30T20:00", { account: "cmb", amount: "193000" }),
+        _r("bal-w1-25-11", "balance", "2025-11-30T20:01", { account: "cmb-wealth", amount: "88200" }),
+        _r("fx-1", "fx", "2025-12-06T10:00", {
+          from: "cmb",
+          to: "cmb-usd",
+          fromAmount: "7130",
+          toAmount: "1000",
+          rate: "7.13",
+        }),
+        _r("salary-26-01", "salary", "2026-01-28T09:00", { cashAccount: "cmb", amount: "33000" }),
+        _r(
+          "expense-26-01",
+          "expense",
+          "2026-01-29T20:00",
+          { cashAccount: "cmb", amount: "7200" },
+          "日常消费"
+        ),
+        _r("bal-cmb-26-01", "balance", "2026-01-31T20:00", { account: "cmb", amount: "211000" }),
+        _r("bal-w1-26-01", "balance", "2026-01-31T20:01", { account: "cmb-wealth", amount: "79000" }),
+        _r("salary-26-03", "salary", "2026-03-28T09:00", { cashAccount: "cmb", amount: "33000" }),
+        _r(
+          "expense-26-03",
+          "expense",
+          "2026-03-29T20:00",
+          { cashAccount: "cmb", amount: "6500" },
+          "日常消费"
+        ),
+        _r("buy-26-03", "buy", "2026-03-30T10:00", {
+          account: "icbc-wealth",
+          cashAccount: "icbc",
+          amount: "8000",
+        }),
+        _r("bal-cmb-26-03", "balance", "2026-03-31T20:00", { account: "cmb", amount: "237000" }),
+        _r("bal-icbc-26-03", "balance", "2026-03-31T20:01", { account: "icbc", amount: "87000" }),
+        _r("bal-w2-26-03", "balance", "2026-03-31T20:02", { account: "icbc-wealth", amount: "54300" }),
+        _r("vest-26-04", "vest", "2026-04-15T12:00", { account: "equity", shares: "600" }),
+        _r("grant-26-04", "grant", "2026-04-16T12:00", { account: "equity", shares: "1200" }),
+        _r(
+          "payout-26-05",
+          "payout",
+          "2026-05-10T10:00",
+          { account: "equity", cashAccount: "abc", amount: "2400" },
+          "内部股分红"
+        ),
+        _r("fx-2", "fx", "2026-05-18T10:00", {
+          from: "cmb",
+          to: "cmb-usd",
+          fromAmount: "7280",
+          toAmount: "1000",
+          rate: "7.28",
+        }),
+        _r("salary-26-06", "salary", "2026-06-28T09:00", { cashAccount: "cmb", amount: "34000" }),
+        _r(
+          "expense-26-06",
+          "expense",
+          "2026-06-29T20:00",
+          { cashAccount: "cmb", amount: "7300" },
+          "日常消费"
+        ),
+        _r("bal-cmb-26-06", "balance", "2026-06-30T20:00", { account: "cmb", amount: "261000" }),
+        _r("bal-abc-26-06", "balance", "2026-06-30T20:01", { account: "abc", amount: "68000" }),
+        _r("bal-broker-26-06", "balance", "2026-06-30T20:02", { account: "broker", amount: "128000" }),
+        _r("loan-26-06", "loan_balance", "2026-06-30T20:03", {
+          account: "mortgage",
+          principal: "642000",
+          annualRatePct: "3.15",
+        }),
+        _r("salary-26-08", "salary", "2026-08-28T09:00", { cashAccount: "cmb", amount: "34000" }),
+        _r(
+          "expense-26-08",
+          "expense",
+          "2026-08-29T20:00",
+          { cashAccount: "cmb", amount: "7800" },
+          "日常消费"
+        ),
+        _r("redeem-26-08", "redeem", "2026-08-30T10:00", {
+          account: "cmb-wealth",
+          cashAccount: "cmb",
+          amount: "12000",
+        }),
+        _r("bal-cmb-26-08", "balance", "2026-08-31T20:00", { account: "cmb", amount: "299000" }),
+        _r("bal-w1-26-08", "balance", "2026-08-31T20:01", { account: "cmb-wealth", amount: "68100" }),
+        _r("bal-usd-26-09", "balance", "2026-09-30T20:00", { account: "cmb-usd", amount: "2200" }),
+        _r("bal-uw-26-09", "balance", "2026-09-30T20:01", { account: "usd-wealth", amount: "3120" }),
+        _r("salary-26-10", "salary", "2026-10-28T09:00", { cashAccount: "cmb", amount: "35000" }),
+        _r(
+          "expense-26-10",
+          "expense",
+          "2026-10-29T20:00",
+          { cashAccount: "cmb", amount: "8100" },
+          "日常消费"
+        ),
+        _r("bal-cmb-26-10", "balance", "2026-10-31T20:00", { account: "cmb", amount: "324000" }),
+        _r("bal-stock-26-10", "balance", "2026-10-31T20:01", { account: "broker", amount: "136000" }),
+        _r("salary-26-11", "salary", "2026-11-28T09:00", { cashAccount: "cmb", amount: "35000" }),
+        _r(
+          "expense-26-11",
+          "expense",
+          "2026-11-29T20:00",
+          { cashAccount: "cmb", amount: "8500" },
+          "日常消费"
+        ),
+        _r(
+          "payout-26-11",
+          "payout",
+          "2026-11-29T21:00",
+          { account: "cmb-wealth", cashAccount: "abc", amount: "900" },
+          "理财派息"
+        ),
+        _r("bal-cmb-26-11", "balance", "2026-11-30T20:00", { account: "cmb", amount: "350000" }),
+        _r("bal-icbc-26-11", "balance", "2026-11-30T20:01", { account: "icbc", amount: "101000" }),
+        _r("bal-abc-26-11", "balance", "2026-11-30T20:02", { account: "abc", amount: "73500" }),
+        _r("bal-w1-26-11", "balance", "2026-11-30T20:03", { account: "cmb-wealth", amount: "58900" }),
+        _r("bal-w2-26-11", "balance", "2026-11-30T20:04", { account: "icbc-wealth", amount: "55900" }),
+        _r("bal-stock-26-11", "balance", "2026-11-30T20:05", { account: "broker", amount: "142000" }),
+        _r("bal-usd-26-11", "balance", "2026-11-30T20:06", { account: "cmb-usd", amount: "2180" }),
+        _r("bal-uw-26-11", "balance", "2026-11-30T20:07", { account: "usd-wealth", amount: "3145" }),
+        _r("bal-eq-26-11", "equity_balance", "2026-11-30T20:08", {
+          account: "equity",
+          vestedShares: "3300",
+          unvestedShares: "8400",
+        }),
+        _r("loan-26-11", "loan_balance", "2026-11-30T20:09", {
+          account: "mortgage",
+          principal: "618000",
+          annualRatePct: "3.15",
+        }),
+      ];
+      seedLedger.records.push(
+        ..._records,
+        _r("eq-price-26-11", "equity_price", "2026-11-28T00:00", {
+          account: "equity",
+          currency: "USD",
+          price: "12.50",
+        }),
+        _r("eq-b-opening", "equity_balance", "2026-01-01T09:00", {
+          account: "equity-b",
+          vestedShares: "0",
+          unvestedShares: "800",
+        }),
+        _r("eq-b-check", "equity_balance", "2026-07-01T09:00", {
+          account: "equity-b",
+          vestedShares: "220",
+          unvestedShares: "580",
+        })
+      );
+
+      const histories = new WeakMap();
+      const scheduleChecks = new WeakMap();
+
+      function todayDay() {
+        const d = new Date();
+        return [
+          String(d.getFullYear()),
+          String(d.getMonth() + 1).padStart(2, "0"),
+          String(d.getDate()).padStart(2, "0"),
+        ].join("-");
+      }
+
+      function scheduleDates(plan, through = plan.endDate) {
+        const { startDate, endDate, firstDue } = plan;
+        const step = Number(plan.intervalMonths);
+        if (
+          !startDate ||
+          !endDate ||
+          !firstDue ||
+          firstDue < startDate ||
+          !Number.isInteger(step) ||
+          step < 1
+        )
+          return [];
+        const anchor = new Date(firstDue + "T12:00:00Z");
+        if (Number.isNaN(anchor.getTime())) return [];
+        const dates = [],
+          limit = endDate < through ? endDate : through;
+        for (let offset = 0; ; offset += step) {
+          const cursor = new Date(anchor);
+          cursor.setUTCDate(1);
+          cursor.setUTCMonth(cursor.getUTCMonth() + offset);
+          if (!Number.isFinite(cursor.getTime()) || cursor.getUTCFullYear() > 9999) break;
+          const last = new Date(cursor);
+          last.setUTCMonth(last.getUTCMonth() + 1, 0);
+          cursor.setUTCDate(Math.min(anchor.getUTCDate(), last.getUTCDate()));
+          const day = cursor.toISOString().slice(0, 10);
+          if (day > limit) break;
+          dates.push(day);
+        }
+        return dates;
+      }
+
+      function invalidateHistory(book) {
+        histories.delete(book);
+        scheduleChecks.delete(book);
+      }
+      // 同一时刻先入计划流水，手工核对值作为该时刻最终状态。
+      function byTime(a, b) {
+        return a.at.localeCompare(b.at) || Number(!!b.scheduleId) - Number(!!a.scheduleId);
+      }
+      function emptyState(book) {
+        const balances = {},
+          unvested = {},
+          rates = {};
+        for (const a of book.accounts) {
+          balances[a.id] = 0;
+          if (a.kind === "loan") rates[a.id] = 0;
+        }
+        return { balances, unvested, rates, quotes: {}, seen: new Set() };
+      }
+      function copyState(state) {
+        return {
+          balances: { ...state.balances },
+          unvested: { ...state.unvested },
+          rates: { ...state.rates },
+          quotes: { ...state.quotes },
+          seen: new Set(state.seen),
+        };
+      }
+      function applyRecord(state, accounts, r) {
+        const { balances, unvested, rates, seen } = state;
+        const e = {
+          ...r,
+          income: 0,
+          expense: 0,
+          profit: 0,
+          salary: 0,
+          currency:
+            accounts[r.cashAccount]?.currency ||
+            accounts[r.account]?.currency ||
+            accounts[r.from]?.currency ||
+            "",
+        };
+        const n = (x) => Number(x || 0);
+        const acc = r.account,
+          cash = r.cashAccount;
+        if (r.type === "balance") {
+          const target = n(r.amount),
+            old = balances[acc] || 0;
+          e.hasOpening = seen.has(acc);
+          if (e.hasOpening) {
+            const delta = target - old;
+            if (accounts[acc]?.kind === "cash") {
+              e.expense = -delta;
+            } else if (accounts[acc]?.kind === "investment") e.profit = delta;
+          }
+          balances[acc] = target;
+          seen.add(acc);
+        } else if (r.type === "equity_price") {
+          state.quotes[acc] = r;
+          e.currency = r.currency;
+        } else if (r.type === "equity_balance") {
+          balances[acc] = n(r.vestedShares);
+          if (r.unvestedShares != null) unvested[acc] = n(r.unvestedShares);
+          seen.add(acc);
+        } else if (r.type === "loan_balance") {
+          balances[acc] = n(r.principal);
+          rates[acc] = n(r.annualRatePct);
+          seen.add(acc);
+        } else if (r.type === "loan_payment") {
+          balances[acc] = Math.max(0, (balances[acc] || 0) - n(r.amount));
+        } else if (r.type === "salary") {
+          balances[cash] = (balances[cash] || 0) + n(r.amount);
+          e.income = e.salary = n(r.amount);
+        } else if (r.type === "expense") {
+          balances[cash] = (balances[cash] || 0) - n(r.amount);
+          e.expense = n(r.amount);
+        } else if (r.type === "buy" || r.type === "redeem") {
+          const amount = n(r.amount),
+            sign = r.type === "buy" ? 1 : -1;
+          balances[acc] = (balances[acc] || 0) + sign * amount;
+          balances[cash] = (balances[cash] || 0) - sign * amount;
+        } else if (r.type === "payout") {
+          balances[cash] = (balances[cash] || 0) + n(r.amount);
+          e.income = n(r.amount);
+          if (accounts[acc]?.kind === "investment") e.profit = n(r.amount);
+        } else if (r.type === "transfer") {
+          balances[r.from] = (balances[r.from] || 0) - n(r.amount);
+          balances[r.to] = (balances[r.to] || 0) + n(r.amount);
+        } else if (r.type === "fx") {
+          balances[r.from] = (balances[r.from] || 0) - n(r.fromAmount);
+          balances[r.to] = (balances[r.to] || 0) + n(r.toAmount);
+        } else if (r.type === "grant") unvested[acc] = (unvested[acc] || 0) + n(r.shares);
+        else if (r.type === "vest") {
+          const shares = n(r.shares);
+          if (unvested[acc] !== undefined) unvested[acc] = Math.max(0, unvested[acc] - shares);
+          balances[acc] = (balances[acc] || 0) + shares;
+        }
+        return e;
+      }
+
+      function materializeDue(book, day = todayDay()) {
+        const plans = book.schedules || [];
+        if (!plans.length || scheduleChecks.get(book) === day) return 0;
+        const used = new Set(
+          book.records.filter((r) => r.scheduleId).map((r) => r.scheduleId + "/" + r.dueOn)
+        );
+        const pending = [];
+        for (const plan of plans) {
+          for (const dueOn of scheduleDates(plan, day)) {
+            const key = plan.id + "/" + dueOn;
+            if (used.has(key)) continue;
+            used.add(key);
+            pending.push({
+              id: "due/" + key,
+              scheduleId: plan.id,
+              dueOn,
+              at: dueOn + "T00:00",
+              type: plan.type,
+              account: plan.account,
+              ...(plan.type === "vest" ? { shares: plan.amount } : { amount: plan.amount }),
+            });
+          }
+        }
+        if (pending.length) {
+          const accounts = Object.fromEntries(book.accounts.map((a) => [a.id, a]));
+          const state = emptyState(book),
+            fresh = new Set(pending),
+            added = [];
+          for (const r of [...book.records, ...pending].sort(byTime)) {
+            if (fresh.has(r)) {
+              const field = r.type === "vest" ? "shares" : "amount";
+              const available =
+                r.type === "vest"
+                  ? state.unvested[r.account]
+                  : state.seen.has(r.account)
+                  ? state.balances[r.account]
+                  : undefined;
+              if (available !== undefined && available < Number(r[field])) {
+                if (available <= 0) continue;
+                r[field] = String(available);
+              }
+              added.push(r);
+            }
+            applyRecord(state, accounts, r);
+          }
+          if (added.length) {
+            book.records.push(...added);
+            histories.delete(book);
+          }
+          scheduleChecks.set(book, day);
+          return added.length;
+        }
+        scheduleChecks.set(book, day);
+        return 0;
+      }
+
+      function addSchedule(plan) {
+        (ledger.schedules ||= []).push(plan);
+        ledger.formatVersion = ledgerVersion;
+        invalidateHistory(ledger);
+        const added = materializeDue(ledger);
+        edited = true;
+        closeSheet();
+        render();
+        notify("已保存周期计划，本次生成 " + added + " 条到期记录");
+      }
+
+      // 每个有记录的月份保留期初基线。查任意时点只需从当月基线回放。
+      function replay(book, until, includeEvents = true) {
+        let h = histories.get(book);
+        if (!h) {
+          const accounts = Object.fromEntries(book.accounts.map((a) => [a.id, a]));
+          const state = emptyState(book),
+            events = [],
+            checkpoints = new Map();
+          for (const r of book.records.slice().sort(byTime)) {
+            const month = r.at.slice(0, 7);
+            if (!checkpoints.has(month))
+              checkpoints.set(month, { index: events.length, state: copyState(state) });
+            events.push(applyRecord(state, accounts, r));
+          }
+          h = { accounts, events, checkpoints, state };
+          histories.set(book, h);
+        }
+        const rows = h.events;
+        if (!until || !rows.length || until >= rows[rows.length - 1].at)
+          return { ...h.state, events: includeEvents ? rows : [] };
+        let lo = 0,
+          hi = rows.length;
+        while (lo < hi) {
+          const mid = (lo + hi) >>> 1;
+          if (rows[mid].at <= until) lo = mid + 1;
+          else hi = mid;
+        }
+        if (!lo) return { ...emptyState(book), events: [] };
+        const base = h.checkpoints.get(rows[lo - 1].at.slice(0, 7));
+        const state = copyState(base.state);
+        for (let i = base.index; i < lo; i++) applyRecord(state, h.accounts, rows[i]);
+        return { ...state, events: includeEvents ? rows.slice(0, lo) : [] };
+      }
+
+      function drawTrend(canvas, series, options = {}) {
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        const day = 86400000;
+        const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+        const pointLines = series.map((line) =>
+          line.points
+            .map((point) => ({ ...point, line, time: Date.parse(point.at), value: Number(point.value) }))
+            .filter((point) => Number.isFinite(point.time) && Number.isFinite(point.value))
+            .sort((a, b) => a.time - b.time)
+        );
+        const firstTime = Math.min(...pointLines.filter((line) => line.length).map((line) => line[0].time));
+        const lastTime = Math.max(...pointLines.filter((line) => line.length).map((line) => line.at(-1).time));
+        let from = Date.parse(options.from + "T00:00:00");
+        let to = Date.parse(options.to + "T23:59:59.999");
+        if (!Number.isFinite(from)) from = Number.isFinite(firstTime) ? firstTime : Date.now();
+        if (!Number.isFinite(to)) to = Number.isFinite(lastTime) ? lastTime : from;
+        if (from > to) [from, to] = [to, from];
+        if (from === to) {
+          from -= 15 * day;
+          to += 15 * day;
+        }
+
+        const scoped = pointLines.map((line) => line.filter((point) => point.time >= from && point.time <= to));
+        const points = scoped.flat();
+        const fullSpan = to - from;
+        const firstDay = new Date(from);
+        const lastDay = new Date(to);
+        const sameMonth = firstDay.getFullYear() === lastDay.getFullYear() && firstDay.getMonth() === lastDay.getMonth();
+        const minSpan = sameMonth ? fullSpan : Math.min(fullSpan, 30 * day);
+        const zoomable = points.length > 0 && minSpan < fullSpan;
+        let start = from,
+          viewSpan = fullSpan;
+
+        let minValue = Infinity,
+          maxValue = -Infinity;
+        for (const point of points) {
+          minValue = Math.min(minValue, point.value);
+          maxValue = Math.max(maxValue, point.value);
+        }
+        if (!points.length) [minValue, maxValue] = [0, 1];
+        const padding = (maxValue - minValue || Math.max(Math.abs(maxValue) * 0.12, 1)) * 0.12;
+        minValue -= padding;
+        maxValue += padding;
+        const span = maxValue - minValue;
+        const base = 10 ** Math.floor(Math.log10(span / 4));
+        const step = [1, 2, 2.5, 5, 10].map((k) => k * base).find((k) => k >= span / 4) || base * 10;
+        minValue = Math.floor(minValue / step) * step;
+        maxValue = Math.ceil(maxValue / step) * step;
+
+        const host = canvas.parentElement;
+        const tip = host.querySelector(".plot-tip");
+        const chart = host.parentElement;
+        const status = chart.querySelector(".chart-range");
+        const format = options.format || String;
+        const axisFormat = options.axisFormat || ((value) => String(Math.round(value * 10) / 10));
+        const plot = { left: 0, right: 0, top: 15, bottom: 0 };
+        let plotWidth = 1,
+          plotHeight = 1,
+          visiblePoints = [],
+          selectedIndex = -1;
+        const x = (time) => plot.left + ((time - start) / viewSpan) * plotWidth;
+        const y = (value) => plot.bottom - ((value - minValue) / (maxValue - minValue)) * plotHeight;
+        const dayText = (time, separator) => {
+          const date = new Date(time);
+          return [
+            date.getFullYear(),
+            String(date.getMonth() + 1).padStart(2, "0"),
+            String(date.getDate()).padStart(2, "0"),
+          ].join(separator);
+        };
+        const hideTip = () => (tip.style.display = "none");
+        canvas.setAttribute(
+          "aria-label",
+          (series.map((line) => line.name).join("、") || "记录") +
+            (points.length ? "趋势图。使用方向键选择数据点，按回车键查看记录。" : "趋势图。所选期间无记录。") +
+            (zoomable ? "放大后可按住 Shift 并使用左右方向键平移。" : "")
+        );
+
+        function paint() {
+          const rect = canvas.getBoundingClientRect();
+          const width = Math.max(1, rect.width || canvas.clientWidth || 320);
+          const height = Math.max(1, rect.height || canvas.clientHeight || 185);
+          const dpr = Math.max(1, window.devicePixelRatio || 1);
+          if (canvas.width !== Math.round(width * dpr)) canvas.width = Math.round(width * dpr);
+          if (canvas.height !== Math.round(height * dpr)) canvas.height = Math.round(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, width, height);
+
+          const compact = width < 480;
+          plot.left = compact ? 40 : 52;
+          plot.right = width - (compact ? 12 : 18);
+          plot.bottom = height - 31;
+          plotWidth = Math.max(1, plot.right - plot.left);
+          plotHeight = Math.max(1, plot.bottom - plot.top);
+          ctx.font = (compact ? "10" : "11") + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = "#617188";
+          ctx.textAlign = "right";
+          ctx.lineWidth = 1;
+          const gridCount = Math.max(1, Math.round((maxValue - minValue) / step));
+          for (let i = 0; i <= gridCount; i += 1) {
+            const yy = plot.top + (plotHeight * i) / gridCount;
+            const value = maxValue - ((maxValue - minValue) * i) / gridCount;
+            ctx.strokeStyle = "#e9edf2";
+            ctx.beginPath();
+            ctx.moveTo(plot.left, Math.round(yy) + 0.5);
+            ctx.lineTo(plot.right, Math.round(yy) + 0.5);
+            ctx.stroke();
+            ctx.fillText(axisFormat(value), plot.left - 8, yy);
+          }
+
+          const end = start + viewSpan;
+          const tick = new Date(start);
+          const maxTicks = Math.max(2, Math.floor(plotWidth / 52));
+          const tickMonths = Math.max(1, Math.ceil(viewSpan / (31 * day) / maxTicks));
+          tick.setHours(0, 0, 0, 0);
+          tick.setDate(1);
+          if (tick.getTime() < start) tick.setMonth(tick.getMonth() + 1);
+          if (tick.getTime() > end) tick.setTime(start);
+          ctx.textAlign = "center";
+          ctx.strokeStyle = "#f1f3f6";
+          for (; tick.getTime() <= end; tick.setMonth(tick.getMonth() + tickMonths)) {
+            const xx = x(tick.getTime());
+            const month = tick.getMonth() + 1;
+            const label = (month === 1 ? tick.getFullYear() + "年" : "") + month + "月";
+            const halfLabel = ctx.measureText(label).width / 2;
+            ctx.beginPath();
+            ctx.moveTo(Math.round(xx) + 0.5, plot.top);
+            ctx.lineTo(Math.round(xx) + 0.5, plot.bottom);
+            ctx.stroke();
+            ctx.fillText(label, clamp(xx, halfLabel, width - halfLabel), height - 13);
+          }
+
+          visiblePoints = points.filter((point) => point.time >= start && point.time <= end);
+          let hasTrend = false;
+          for (const [index, line] of scoped.entries()) {
+            const first = line.findIndex((point) => point.time >= start);
+            if (first < 0) continue;
+            const after = line.findIndex((point) => point.time > end);
+            const last = after < 0 ? line.length : after;
+            const shown = line.slice(first, last);
+            // Include the adjoining segment at each edge, but expose only actual points inside the window.
+            const path = line.slice(Math.max(0, first - 1), last + 1);
+            if (!shown.length && path.length < 2) continue;
+            hasTrend = true;
+            const color = path[0].line.color || chartColors.blue;
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(plot.left, plot.top, plotWidth, plotHeight);
+            ctx.clip();
+            if (index === 0 && path.length > 1) {
+              const gradient = ctx.createLinearGradient(0, plot.top, 0, plot.bottom);
+              gradient.addColorStop(0, color + "22");
+              gradient.addColorStop(1, color + "00");
+              ctx.beginPath();
+              ctx.moveTo(x(path[0].time), plot.bottom);
+              path.forEach((point) => ctx.lineTo(x(point.time), y(point.value)));
+              ctx.lineTo(x(path.at(-1).time), plot.bottom);
+              ctx.closePath();
+              ctx.fillStyle = gradient;
+              ctx.fill();
+            }
+            ctx.beginPath();
+            path.forEach((point, i) => {
+              if (i === 0) ctx.moveTo(x(point.time), y(point.value));
+              else ctx.lineTo(x(point.time), y(point.value));
+            });
+            ctx.strokeStyle = color;
+            ctx.lineWidth = compact ? 2 : 2.25;
+            ctx.lineJoin = "round";
+            ctx.lineCap = "round";
+            ctx.stroke();
+            ctx.restore();
+
+            shown.forEach((point, i) => {
+              const xx = x(point.time);
+              const close = (i > 0 && xx - x(shown[i - 1].time) < 10) ||
+                (i + 1 < shown.length && x(shown[i + 1].time) - xx < 10);
+              ctx.beginPath();
+              ctx.arc(xx, y(point.value), close ? 2.3 : 3.5, 0, Math.PI * 2);
+              ctx.fillStyle = "#fff";
+              ctx.fill();
+              ctx.lineWidth = 2;
+              ctx.strokeStyle = color;
+              ctx.stroke();
+            });
+          }
+          visiblePoints.sort((a, b) => a.time - b.time);
+          if (!hasTrend) {
+            ctx.fillStyle = "#617188";
+            ctx.textAlign = "center";
+            ctx.fillText("显示范围内没有记录", plot.left + plotWidth / 2, plot.top + plotHeight / 2);
+          }
+          const rangeText = "显示范围 " + dayText(start, ".") + " — " + dayText(end, ".");
+          if (status.textContent !== rangeText) status.textContent = rangeText;
+          canvas.classList.toggle("can-pan", viewSpan < fullSpan);
+          hideTip();
+        }
+
+        function setWindow(nextStart, nextSpan) {
+          nextSpan = clamp(Math.round(nextSpan), minSpan, fullSpan);
+          nextStart = clamp(Math.round(nextStart), from, to - nextSpan);
+          if (nextStart === start && nextSpan === viewSpan) return;
+          start = nextStart;
+          viewSpan = nextSpan;
+          selectedIndex = -1;
+          paint();
+        }
+
+        function zoom(factor, anchor = 0.5) {
+          if (!zoomable) return;
+          const nextSpan = clamp(Math.round(viewSpan * factor), minSpan, fullSpan);
+          setWindow(start + (viewSpan - nextSpan) * anchor, nextSpan);
+        }
+
+        function nearestPoint(clientX, clientY) {
+          const bounds = canvas.getBoundingClientRect();
+          let best = null,
+            distance = 28 * 28;
+          for (const point of visiblePoints) {
+            const dx = x(point.time) - (clientX - bounds.left);
+            const dy = y(point.value) - (clientY - bounds.top);
+            const score = dx * dx + dy * dy;
+            if (score < distance) {
+              best = point;
+              distance = score;
+            }
+          }
+          return best;
+        }
+
+        function showPoint(point) {
+          if (!point) {
+            hideTip();
+            return;
+          }
+          selectedIndex = visiblePoints.indexOf(point);
+          tip.textContent = (point.line.name || "趋势") + " · " + dayText(point.time, "-") + " · " + format(point.value);
+          tip.style.display = "block";
+          tip.style.left = clamp(x(point.time) + 8, 4, host.clientWidth - tip.offsetWidth - 4) + "px";
+          tip.style.top = Math.max(4, y(point.value) - 30) + "px";
+        }
+
+        const ratioAt = (clientX) =>
+          clamp((clientX - canvas.getBoundingClientRect().left - plot.left) / plotWidth, 0, 1);
+        const pointers = new Map();
+        let gesture = null,
+          suppressClick = false;
+        const startPan = (point) => ({ mode: "pending", x: point.x, y: point.y, start, span: viewSpan });
+        const pinch = () => {
+          const [a, b] = pointers.values();
+          return {
+            ratio: ratioAt((a.x + b.x) / 2),
+            distance: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)),
+          };
+        };
+        canvas.addEventListener("pointerdown", (event) => {
+          if (!points.length || event.button !== 0) return;
+          const [first] = pointers.values();
+          if (first && (event.pointerType !== "touch" || first.type !== "touch" || pointers.size >= 2)) return;
+          const point = { x: event.clientX, y: event.clientY, type: event.pointerType };
+          pointers.set(event.pointerId, point);
+          canvas.setPointerCapture(event.pointerId);
+          if (!first) {
+            suppressClick = false;
+            gesture = startPan(point);
+          } else {
+            const { ratio, distance } = pinch();
+            gesture = { mode: "pinch", time: start + ratio * viewSpan, span: viewSpan, distance };
+            suppressClick = true;
+            hideTip();
+          }
+        });
+        canvas.addEventListener("pointermove", (event) => {
+          const point = pointers.get(event.pointerId);
+          if (!point) {
+            if (!pointers.size) showPoint(nearestPoint(event.clientX, event.clientY));
+            return;
+          }
+          point.x = event.clientX;
+          point.y = event.clientY;
+          if (gesture.mode === "pinch") {
+            const { ratio, distance } = pinch();
+            const nextSpan = clamp(gesture.span * gesture.distance / distance, minSpan, fullSpan);
+            setWindow(gesture.time - ratio * nextSpan, nextSpan);
+            return;
+          }
+          const dx = point.x - gesture.x;
+          const dy = point.y - gesture.y;
+          if (gesture.mode === "pending" && Math.max(Math.abs(dx), Math.abs(dy)) >= 5) {
+            suppressClick = true;
+            hideTip();
+            gesture.mode = Math.abs(dx) >= Math.abs(dy) ? "pan" : "vertical";
+            canvas.classList.toggle("panning", gesture.mode === "pan" && viewSpan < fullSpan);
+          }
+          if (gesture.mode === "pan") setWindow(gesture.start - (dx / plotWidth) * gesture.span, gesture.span);
+        });
+        const endPointer = (event) => {
+          if (!pointers.delete(event.pointerId)) return;
+          canvas.classList.remove("panning");
+          const [remaining] = pointers.values();
+          gesture = remaining ? startPan(remaining) : null;
+        };
+        canvas.addEventListener("pointerup", endPointer);
+        canvas.addEventListener("pointercancel", endPointer);
+        canvas.addEventListener("lostpointercapture", endPointer);
+        canvas.addEventListener("pointerleave", hideTip);
+        canvas.addEventListener("click", (event) => {
+          if (suppressClick) return;
+          const point = nearestPoint(event.clientX, event.clientY);
+          if (point) {
+            showPoint(point);
+            options.onPoint?.(point, point.line);
+          }
+        });
+        canvas.addEventListener("wheel", (event) => {
+          if (!zoomable || (!event.ctrlKey && !event.metaKey) || !event.deltaY) return;
+          event.preventDefault();
+          const scale = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? canvas.clientHeight : 1;
+          zoom(Math.exp(event.deltaY * scale * 0.003), ratioAt(event.clientX));
+        }, { passive: false });
+        canvas.addEventListener("keydown", (event) => {
+          const direction = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
+          if (event.shiftKey && direction && zoomable) {
+            event.preventDefault();
+            setWindow(start + direction * viewSpan / 4, viewSpan);
+            return;
+          }
+          if (!visiblePoints.length) return;
+          const count = visiblePoints.length;
+          if (event.key === "ArrowRight" || event.key === "ArrowDown")
+            selectedIndex = (selectedIndex + 1) % count;
+          else if (event.key === "ArrowLeft" || event.key === "ArrowUp")
+            selectedIndex = (selectedIndex <= 0 ? count : selectedIndex) - 1;
+          else if (event.key === "Enter" && selectedIndex >= 0) {
+            const point = visiblePoints[selectedIndex];
+            showPoint(point);
+            options.onPoint?.(point, point.line);
+            return;
+          } else return;
+          event.preventDefault();
+          showPoint(visiblePoints[selectedIndex]);
+        });
+        paint();
+        return paint;
+      }
+
+      (function () {
+        // Business entry forms for the local ledger prototype.
+        // Expected globals: ledger, currency, replay(ledger), openSheet, closeSheet,
+        // commitRecords(records), esc(value).
+        function _fAccounts(kinds, cur) {
+          return (ledger?.accounts || []).filter(
+            (a) => kinds.includes(a.kind) && (!cur || a.currency === cur)
+          );
+        }
+        function _fNow() {
+          const rs = ledger?.records || [];
+          const last = rs.reduce((m, r) => (r.at > m ? r.at : m), "");
+          return last && last >= "2026-11-30T23:00" ? last : "2026-11-30T23:00";
+        }
+        function _fId() {
+          return (
+            "r-" +
+            (globalThis.crypto?.randomUUID?.() ||
+              Date.now().toString(36) + Math.random().toString(36).slice(2))
+          );
+        }
+        function _fOpts(accounts, selected = "") {
+          return accounts
+            .map(
+              (a) =>
+                `<option value="${esc(a.id)}" ${a.id === selected ? "selected" : ""}>${esc(a.name)}${
+                  a.currency ? ` · ${esc(a.currency)}` : ""
+                }</option>`
+            )
+            .join("");
+        }
+        function _fField(label, name, control, full = false) {
+          return `<div class="field${
+            full ? " full" : ""
+          }"><label for="${name}">${label}</label>${control}</div>`;
+        }
+        function _fSelect(name, accounts, selected = "", empty = "请选择") {
+          return `<select id="${name}" name="${name}" required><option value="">${empty}</option>${_fOpts(
+            accounts,
+            selected
+          )}</select>`;
+        }
+        function _fInput(name, label, type = "number", attrs = "") {
+          return _fField(label, name, `<input id="${name}" name="${name}" type="${type}" ${attrs}>`);
+        }
+        function _fTypeMarkup(type, preferred, fixedType) {
+          const cash = _fAccounts(["cash"]);
+          const investments = _fAccounts(["investment"]);
+          const equity = _fAccounts(["private_equity"]);
+          const all = ledger?.accounts || [];
+          const amount = (label = "金额") =>
+            _fInput("amount", label, "number", 'min="0.00000001" step="any" required');
+          const acct = (label, name, list, value = preferred) =>
+            _fField(label, name, _fSelect(name, list, value));
+          let fields = "";
+          if (type === "salary" || type === "expense") {
+            fields =
+              acct("现金账户", "cashAccount", cash) +
+              amount(type === "salary" ? "实发金额" : "消费金额");
+          } else if (type === "buy" || type === "redeem") {
+            fields =
+              acct(
+                "理财或证券账户",
+                "account",
+                investments,
+                investments.some((a) => a.id === preferred) ? preferred : ""
+              ) +
+              acct("结算现金账户", "cashAccount", cash, "") +
+              amount(type === "buy" ? "买入金额" : "到账金额");
+          } else if (type === "transfer") {
+            fields =
+              acct("转出账户", "from", cash, "") + acct("转入账户", "to", cash, "") + amount("转账金额");
+          } else if (type === "fx") {
+            fields =
+              acct("换出账户", "from", cash, "") +
+              acct("换入账户", "to", cash, "") +
+              _fInput("fromAmount", "换出金额", "number", 'min="0.00000001" step="any" required') +
+              _fInput("toAmount", "换入金额", "number", 'min="0.00000001" step="any" required') +
+              _fInput(
+                "rate",
+                "成交汇率（每 1 单位换入币对应换出币）",
+                "number",
+                'min="0.00000001" step="any" required'
+              );
+          } else if (type === "payout") {
+            fields =
+              (fixedType ? acct("公司", "account", equity) :
+                acct("内部股或理财账户", "account", [...equity, ...investments])) +
+              acct("到账现金账户", "cashAccount", cash, "") +
+              amount("分红金额");
+          } else if (type === "loan_payment") {
+            fields = acct("贷款账户", "account", _fAccounts(["loan"])) + amount("偿还本金");
+          } else if (type === "grant" || type === "vest") {
+            fields =
+              acct("公司", "account", equity) +
+              _fInput(
+                "shares",
+                type === "grant" ? "授予股数" : "归属股数",
+                "number",
+                'min="0.00000001" step="any" required'
+              );
+          }
+          const types = [
+            ["salary", "工资"],
+            ["expense", "消费"],
+            ["buy", "买入 / 转入"],
+            ["redeem", "赎回 / 转出"],
+            ["transfer", "转账"],
+            ["fx", "换汇"],
+            ["payout", "分红"],
+            ["grant", "授予内部股"],
+            ["vest", "内部股归属"],
+            ["loan_payment", "偿还贷款本金"],
+          ];
+          const options = types
+            .map(([v, n]) => `<option value="${v}" ${v === type ? "selected" : ""}>${n}</option>`)
+            .join("");
+          const typeField = fixedType ? `<input type="hidden" name="entryType" value="${type}">` : _fField(
+            "记录类型",
+            "entryType",
+            `<select id="entryType" name="entryType">${options}</select>`,
+            true
+          );
+          return `<form id="entry-form"><p class="subtle" id="form-error" role="alert" hidden></p><div class="form-grid">${typeField}${fields}${_fField(
+            "发生时间",
+            "at",
+            `<input id="at" name="at" type="datetime-local" value="${_fNow()}" required>`
+          )}${_fField(
+            "备注",
+            "note",
+            '<input id="note" name="note" type="text" maxlength="300" placeholder="可选">',
+            true
+          )}</div><div class="panel-actions"><button class="secondary" type="button" onclick="closeSheet()">取消</button><button class="primary" type="submit">保存记录</button></div></form>`;
+        }
+        function showEntry(type = "salary", preferred = "", editId = "") {
+          const original = editId && ledger.records.find((r) => r.id === editId);
+          if (original) type = original.type;
+          const scheduled = !!original?.scheduleId;
+          const valid = [
+            "salary",
+            "expense",
+            "buy",
+            "redeem",
+            "transfer",
+            "fx",
+            "payout",
+            "grant",
+            "vest",
+            "loan_payment",
+          ];
+          if (!valid.includes(type)) type = "salary";
+          const equityEntry = !original && page === "equity" && (type === "vest" || type === "payout");
+          const title = original ? "修改记录" : equityEntry ? (type === "vest" ? "记归属" : "记分红") : "记录一笔变化";
+          const render = (t) => {
+            openSheet(title, _fTypeMarkup(t, preferred, equityEntry));
+            const form = document.getElementById("entry-form");
+            if (!form) return;
+            if (original) {
+              const typeField = form.querySelector("#entryType");
+              typeField.value = t;
+              typeField.disabled = true;
+              form.insertAdjacentHTML(
+                "afterbegin",
+                '<input type="hidden" name="entryType" value="' + esc(t) + '">'
+              );
+              const set = (name, value) => {
+                if (form.elements[name]) form.elements[name].value = value ?? "";
+              };
+              for (const key of [
+                "account",
+                "cashAccount",
+                "from",
+                "to",
+                "amount",
+                "fromAmount",
+                "toAmount",
+                "rate",
+                "shares",
+              ])
+                set(key, original[key]);
+              set("at", original.at);
+              set("note", original.note);
+              if (scheduled) {
+                for (const el of form.querySelectorAll("select")) el.disabled = true;
+                for (const name of ["account", "cashAccount", "from", "to"]) {
+                  const el = form.elements[name];
+                  if (el && el.disabled)
+                    form.insertAdjacentHTML(
+                      "beforeend",
+                      '<input type="hidden" name="' + name + '" value="' + esc(original[name]) + '">'
+                    );
+                }
+              }
+              form.querySelector('button[type="submit"]').textContent = "保存修改";
+            } else
+              form.querySelector("#entryType")?.addEventListener("change", (e) => render(e.target.value));
+            form.addEventListener("submit", (e) => {
+              e.preventDefault();
+              const data = Object.fromEntries(new FormData(form).entries());
+              const fail = (msg) => {
+                const el = form.querySelector("#form-error");
+                el.textContent = msg;
+                el.hidden = false;
+              };
+              const n = (v) => Number(v) > 0 && Number.isFinite(Number(v));
+              const at = data.at;
+              if (!at || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}$/.test(at))
+                return fail("请填写有效发生时间。");
+              const rec = {
+                id: original?.id || _fId(),
+                type: original?.type || data.entryType,
+                at,
+                ...(original?.scheduleId
+                  ? {
+                      scheduleId: original.scheduleId,
+                      ...(original.dueOn ? { dueOn: original.dueOn } : {}),
+                    }
+                  : {}),
+                ...(data.note.trim() ? { note: data.note.trim() } : {}),
+              };
+              const t = rec.type;
+              if (["salary", "expense", "buy", "redeem", "payout"].includes(t) && !n(data.amount))
+                return fail("金额必须大于 0。");
+              const byId = (id) => ledger.accounts.find((x) => x.id === id);
+              if (t === "salary" || t === "expense") {
+                const c = byId(data.cashAccount);
+                if (!c || c.kind !== "cash") return fail("请选择有效现金账户。");
+                Object.assign(rec, { cashAccount: data.cashAccount, amount: data.amount });
+              }
+              if (t === "loan_payment") {
+                const a = byId(data.account);
+                if (!n(data.amount) || !a || a.kind !== "loan")
+                  return fail("请选择有效贷款账户并填写正数偿还本金。");
+                Object.assign(rec, { account: data.account, amount: data.amount });
+              }
+              if (t === "buy" || t === "redeem" || t === "payout") {
+                const a = byId(data.account),
+                  c = byId(data.cashAccount);
+                if (
+                  !a ||
+                  !c ||
+                  c.kind !== "cash" ||
+                  (t !== "payout" && a.kind !== "investment") ||
+                  (t === "payout" && !["investment", "private_equity"].includes(a.kind))
+                )
+                  return fail("所选项目类型不适用于此记录。");
+                if (a.kind === "investment" && a.currency !== c.currency)
+                  return fail("投资项目与结算现金账户必须使用同一币种。");
+                Object.assign(rec, {
+                  account: data.account,
+                  cashAccount: data.cashAccount,
+                  amount: data.amount,
+                });
+              }
+              if (t === "transfer") {
+                const a = ledger.accounts.find((x) => x.id === data.from),
+                  b = ledger.accounts.find((x) => x.id === data.to);
+                if (
+                  !n(data.amount) ||
+                  !a ||
+                  !b ||
+                  a.kind !== "cash" ||
+                  b.kind !== "cash" ||
+                  a.id === b.id ||
+                  a.currency !== b.currency
+                )
+                  return fail("转账需选择两个不同、且币种相同的现金账户，并填写正数金额。");
+                Object.assign(rec, { from: data.from, to: data.to, amount: data.amount });
+              }
+              if (t === "fx") {
+                const a = ledger.accounts.find((x) => x.id === data.from),
+                  b = ledger.accounts.find((x) => x.id === data.to);
+                if (
+                  !n(data.fromAmount) ||
+                  !n(data.toAmount) ||
+                  !n(data.rate) ||
+                  !a ||
+                  !b ||
+                  a.kind !== "cash" ||
+                  b.kind !== "cash" ||
+                  a.id === b.id ||
+                  a.currency === b.currency
+                )
+                  return fail("换汇需选择两个不同币种的现金账户，并填写正数金额和汇率。");
+                Object.assign(rec, {
+                  from: data.from,
+                  to: data.to,
+                  fromAmount: data.fromAmount,
+                  toAmount: data.toAmount,
+                  rate: data.rate,
+                });
+              }
+              if (t === "grant" || t === "vest") {
+                if (!n(data.shares) || byId(data.account)?.kind !== "private_equity")
+                  return fail("请选择有效内部股项目并填写正数股数。");
+                Object.assign(rec, { account: data.account, shares: data.shares });
+              }
+              commitRecords([rec], original?.id);
+            });
+          };
+          render(type);
+        }
+        function showCheck(preferred = "", editId = "") {
+          const original = editId ? ledger.records.find((r) => r.id === editId) : undefined;
+          const vestedOnly = page === "equity";
+          const accounts = (ledger?.accounts || []).filter((a) =>
+            preferred
+              ? original
+                ? original.type === "balance"
+                  ? ["cash", "investment"].includes(a.kind)
+                  : a.kind === getStatusKind(original.type)
+                : a.id === preferred
+              : ["cash", "investment"].includes(a.kind) && a.currency === currency
+          );
+          const computed = replay(ledger);
+          const valueFor = (obj, id) => {
+            const v = obj?.[id];
+            return v && typeof v === "object" ? v.amount ?? v.value ?? v.balance ?? "" : v ?? "";
+          };
+          const shown = (v) => (v === "" || v == null ? "—" : v);
+          const currentFor = (a) =>
+            a.kind === "private_equity"
+              ? `已归属 ${shown(valueFor(computed?.balances, a.id))} 股` +
+                (vestedOnly ? "" : ` · 待归属 ${shown(valueFor(computed?.unvested, a.id))} 股`)
+              : `${shown(valueFor(computed?.balances, a.id))}${a.currency ? " " + a.currency : ""}`;
+          const rows = accounts
+            .filter((a) => !original || a.id === original.account)
+            .map((a) => {
+              const id = esc(a.id),
+                name = esc(a.name);
+              let inputs = "";
+              if (a.kind === "private_equity")
+                inputs = '<label>已归属股数<input data-key="vestedShares" type="number" min="0" step="any" placeholder="留空跳过"></label>' +
+                  (vestedOnly ? "" : '<label>待归属股数<input data-key="unvestedShares" type="number" min="0" step="any" placeholder="可选"></label>');
+              else if (a.kind === "loan")
+                inputs = `<label>剩余本金<input data-key="principal" type="number" min="0" step="any" placeholder="留空跳过"></label><label>年利率（%）<input data-key="annualRatePct" type="number" min="0" step="any" placeholder="必填"></label>`;
+              else
+                inputs = `<label>当前${a.kind === "cash" ? "余额" : "估值"}${
+                  a.currency ? "（" + esc(a.currency) + "）" : ""
+                }<input data-key="amount" type="number" min="0" step="any" placeholder="留空跳过"></label>`;
+              return `<div class="check-row" data-account="${id}" data-kind="${esc(
+                a.kind
+              )}"><div class="stack"><strong>${name}</strong><span class="subtle">${
+                a.kind === "private_equity"
+                  ? "内部股"
+                  : a.kind === "loan"
+                  ? "贷款"
+                  : a.kind === "cash"
+                  ? "现金"
+                  : "投资"
+              }${a.institution ? " · " + esc(a.institution) : ""} · 账面推算：${esc(
+                currentFor(a)
+              )}</span></div><div class="form-grid">${inputs}</div></div>`;
+            })
+            .join("");
+          openSheet(
+            original ? "修改核对记录" : "核对当前状态",
+            `<form id="check-form"><p class="subtle" id="check-error" role="alert" hidden></p><div class="form-grid">${_fField(
+              "核对时间",
+              "check-at",
+              `<input id="check-at" name="at" type="datetime-local" value="${esc(
+                original?.at || _fNow()
+              )}" required>`,
+              true
+            )}${_fField(
+              "备注",
+              "check-note",
+              '<input id="check-note" name="note" type="text" maxlength="300" placeholder="可选" value="' +
+                esc(original?.note || "") +
+                '">',
+              true
+            )}</div><div class="stack">${
+              rows || '<p class="subtle">请先添加资产项目。</p>'
+            }</div><div class="panel-actions"><button class="secondary" type="button" onclick="closeSheet()">取消</button><button class="primary" type="submit">保存核对</button></div></form>`
+          );
+          const form = document.getElementById("check-form");
+          if (!form) return;
+          if (original) {
+            const row = form.querySelector(".check-row");
+            if (row) {
+              const acctOptions = accounts
+                .map(
+                  (a) =>
+                    '<option value="' +
+                    esc(a.id) +
+                    '"' +
+                    (a.id === original.account ? " selected" : "") +
+                    ">" +
+                    esc(a.name) +
+                    (a.currency ? " · " + esc(a.currency) : "") +
+                    "</option>"
+                )
+                .join("");
+              row
+                .querySelector(".stack")
+                .insertAdjacentHTML(
+                  "beforeend",
+                  "<label>账户 / 项目<select data-edit-account>" + acctOptions + "</select></label>"
+                );
+              const values =
+                original.type === "equity_balance"
+                  ? { vestedShares: original.vestedShares, unvestedShares: original.unvestedShares }
+                  : original.type === "loan_balance"
+                  ? { principal: original.principal, annualRatePct: original.annualRatePct }
+                  : { amount: original.amount };
+              for (const [key, value] of Object.entries(values)) {
+                const input = row.querySelector('[data-key="' + key + '"]');
+                if (input) input.value = value ?? "";
+              }
+              row.dataset.account = original.account;
+            }
+            form.querySelector('button[type="submit"]').textContent = "保存修改";
+          }
+          if (preferred) {
+            const row = [...form.querySelectorAll(".check-row")].find(
+              (r) => r.dataset.account === preferred
+            );
+            row?.querySelector("input")?.focus();
+          }
+          form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const at = form.elements.at.value,
+              note = form.elements.note.value.trim();
+            const fail = (msg) => {
+              const el = form.querySelector("#check-error");
+              el.textContent = msg;
+              el.hidden = false;
+            };
+            if (!at || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}$/.test(at))
+              return fail("请填写有效核对时间。");
+            const out = [];
+            let invalid = false,
+              entered = 0;
+            form.querySelectorAll(".check-row").forEach((row) => {
+              const vals = Object.fromEntries(
+                [...row.querySelectorAll("[data-key]")].map((i) => [i.dataset.key, i.value.trim()])
+              );
+              const has = Object.values(vals).some(Boolean);
+              if (!has) return;
+              entered++;
+              if (original) row.dataset.account = row.querySelector("[data-edit-account]").value;
+              const base = {
+                id: original?.id || _fId(),
+                type: original?.type,
+                at,
+                account: row.dataset.account,
+                ...(original?.scheduleId
+                  ? {
+                      scheduleId: original.scheduleId,
+                      ...(original.dueOn ? { dueOn: original.dueOn } : {}),
+                    }
+                  : {}),
+                ...(note ? { note } : {}),
+              };
+              if (row.dataset.kind === "private_equity") {
+                const unvested = vestedOnly ? original?.unvestedShares : vals.unvestedShares;
+                if (
+                  vals.vestedShares === "" ||
+                  Number(vals.vestedShares) < 0 ||
+                  !Number.isFinite(Number(vals.vestedShares)) ||
+                  (unvested != null && (!Number.isFinite(Number(unvested)) || Number(unvested) < 0))
+                ) {
+                  invalid = true;
+                  return;
+                }
+                out.push({
+                  ...base,
+                  type: "equity_balance",
+                  vestedShares: vals.vestedShares,
+                  ...(unvested != null && unvested !== "" ? { unvestedShares: unvested } : {}),
+                });
+              } else if (row.dataset.kind === "loan") {
+                if (
+                  vals.principal === "" ||
+                  vals.annualRatePct === "" ||
+                  !Number.isFinite(Number(vals.principal)) ||
+                  !Number.isFinite(Number(vals.annualRatePct)) ||
+                  Number(vals.principal) < 0 ||
+                  Number(vals.annualRatePct) < 0
+                ) {
+                  invalid = true;
+                  return;
+                }
+                out.push({
+                  ...base,
+                  type: "loan_balance",
+                  principal: vals.principal,
+                  annualRatePct: vals.annualRatePct,
+                });
+              } else if (
+                vals.amount !== "" &&
+                Number.isFinite(Number(vals.amount)) &&
+                Number(vals.amount) >= 0
+              )
+                out.push({ ...base, type: "balance", amount: vals.amount });
+              else invalid = true;
+            });
+            if (invalid) return fail("有项目填写不完整或数值无效，整批未提交，请检查后重试。");
+            if (!entered || !out.length) return fail("至少填写一个项目；留空的项目会跳过。");
+            commitRecords(out, original?.id);
+          });
+        }
+        function getStatusKind(type) {
+          return type === "equity_balance" ? "private_equity" : type === "loan_balance" ? "loan" : null;
+        }
+
+        function showEquityPrices(editId = "") {
+          const original = editId
+            ? ledger.records.find((r) => r.id === editId && r.type === "equity_price")
+            : undefined;
+          if (editId && !original) return notify("找不到这条报价记录。");
+
+          const accounts = _fAccounts(["private_equity"]).filter((a) => !original || a.id === original.account);
+          if (!accounts.length) return notify("请先添加内部股公司。");
+
+          const today = todayDay();
+          const quotes = replay(ledger, today + "T23:59", false).quotes;
+          const currencyCode = /^[A-Z]{3}$/;
+          const codes = new Set([
+            "CNY", "USD", "HKD", ...currencies(),
+            ...ledger.records.filter((r) => r.type === "equity_price").map((r) => r.currency),
+          ]);
+          const options = [...codes]
+            .filter((code) => currencyCode.test(code))
+            .map((code) => `<option value="${code}"></option>`)
+            .join("");
+          const rows = accounts.map((a, index) => {
+            const current = quotes[a.id];
+            const price = original?.price ?? "";
+            const code = (original || current)?.currency ?? "";
+            return `<div class="check-row">
+              <div class="stack"><strong>${esc(a.name)}</strong><span class="subtle">${current
+                ? `最新报价 ${esc(quoteMoney(current.price, current.currency, true))} / 股 · ${esc(current.at.slice(0, 10))}`
+                : "暂无报价"}</span></div>
+              <div class="form-grid">${_fInput(
+                "quote-price-" + index, "每股单价", "text",
+                `inputmode="decimal" placeholder="${original ? "" : "留空跳过"}" value="${esc(price)}"`
+              )}${_fInput(
+                "quote-currency-" + index, "报价币种", "text",
+                `list="quote-currencies" autocapitalize="characters" spellcheck="false" placeholder="如 USD" value="${esc(code)}"`
+              )}</div>
+            </div>`;
+          }).join("");
+          openSheet(
+            original ? "修改股价记录" : "更新股价",
+            `<form id="quote-form" novalidate><p class="subtle" id="quote-error" role="alert" hidden></p>
+              <div class="form-grid">${_fInput(
+                "quote-date", "报价日期", "date",
+                `max="${esc(today)}" value="${esc(original?.at.slice(0, 10) ?? today)}" required`
+              )}</div>
+              <datalist id="quote-currencies">${options}</datalist>
+              <div class="stack">${rows}</div>
+              <div class="panel-actions"><button class="secondary" type="button" onclick="closeSheet()">取消</button><button class="primary" type="submit">保存报价</button></div>
+            </form>`
+          );
+          const form = document.getElementById("quote-form");
+          const error = document.getElementById("quote-error");
+          const fail = (message) => {
+            error.textContent = message;
+            error.hidden = false;
+          };
+          form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const date = form.elements["quote-date"];
+            if (!date.validity.valid || !/^\d{4}-\d{2}-\d{2}$/.test(date.value) || date.value > todayDay())
+              return fail("请输入有效的报价日期，最晚为今天。");
+
+            const records = [];
+            for (const [index, a] of accounts.entries()) {
+              const price = form.elements["quote-price-" + index].value.trim();
+              if (!price && !original) continue;
+              const code = form.elements["quote-currency-" + index].value.trim().toUpperCase();
+              if (!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(price) || !Number.isFinite(Number(price)))
+                return fail(a.name + "的每股单价须填写非负小数或整数。");
+              if (!currencyCode.test(code)) return fail(a.name + "的报价币种须填写三位英文字母。");
+
+              records.push({
+                ...original,
+                id: original?.id ?? _fId(),
+                type: "equity_price",
+                account: a.id,
+                at: date.value + "T00:00",
+                price: price.startsWith(".") ? "0" + price : price,
+                currency: code,
+              });
+            }
+            if (!records.length) return fail("至少填写一家公司的每股单价。");
+            commitRecords(records, original?.id);
+          });
+        }
+
+        function showNewAccount(defaultKind = "cash") {
+          const companyOnly = defaultKind === "private_equity" && page === "equity";
+          const kinds = [
+            ["cash", "活期"],
+            ["bank_investment", "银行理财"],
+            ["security", "单币种证券"],
+            ["private_equity", "内部股"],
+            ["loan", "贷款"],
+          ];
+          const initial = kinds.some(([k]) => k === defaultKind) ? defaultKind : "cash";
+          const draw = (kind, draft = {}) => {
+            const isEquity = kind === "private_equity",
+              isLoan = kind === "loan",
+              isInvest = kind === "bank_investment" || kind === "security";
+            const options = kinds
+              .map(([k, n]) => `<option value="${k}" ${k === kind ? "selected" : ""}>${n}</option>`)
+              .join("");
+            let details = `<div id="new-account-details" class="stack" ${
+              draft.withStatus ? "" : "hidden"
+            }>`;
+            if (isEquity)
+              details +=
+                _fInput("vestedShares", "已归属股数", "number", 'min="0" step="any"') +
+                (companyOnly ? "" : _fInput("unvestedShares", "待归属股数（可选）", "number", 'min="0" step="any"'));
+            else if (isLoan)
+              details +=
+                _fInput("principal", "剩余本金", "number", 'min="0" step="any"') +
+                _fInput("annualRatePct", "年利率（%）", "number", 'min="0" step="any"');
+            else
+              details += _fInput(
+                "amount",
+                kind === "cash" ? "当前余额" : "当前估值",
+                "number",
+                'min="0" step="any"'
+              );
+            details += `<div class="field full"><label for="at">状态时间</label><input id="at" name="at" type="datetime-local" value="${esc(
+              draft.at || _fNow()
+            )}"></div></div>`;
+            openSheet(
+              companyOnly ? "新增公司" : "新增资产项目",
+              `<form id="new-account-form"><p class="subtle" id="new-account-error" role="alert" hidden></p><div class="form-grid">${_fField(
+                isEquity ? "公司名称" : "项目名称",
+                "name",
+                `<input id="name" name="name" type="text" maxlength="100" required value="${esc(
+                  draft.name || ""
+                )}">`,
+                true
+              )}${companyOnly ? "" : _fField(
+                "项目类型",
+                "kind",
+                `<select id="kind" name="kind">${options}</select>`,
+                true
+              )}${_fField(
+                "机构（可选）",
+                "institution",
+                `<input id="institution" name="institution" type="text" maxlength="100" value="${esc(
+                  draft.institution || ""
+                )}">`
+              )}${
+                isEquity
+                  ? ""
+                  : _fField(
+                      "记账币种",
+                      "accountCurrency",
+                      `<select id="accountCurrency" name="accountCurrency"><option value="CNY" ${
+                        !draft.accountCurrency || draft.accountCurrency === "CNY" ? "selected" : ""
+                      }>CNY · 人民币</option><option value="USD" ${
+                        draft.accountCurrency === "USD" ? "selected" : ""
+                      }>USD · 美元</option></select>`
+                    )
+              }${
+                kind === "bank_investment"
+                  ? _fField(
+                      "产品类别（可选）",
+                      "category",
+                      `<input id="category" name="category" type="text" maxlength="80" value="${esc(
+                        draft.category || ""
+                      )}">`,
+                      true
+                    )
+                  : ""
+              }${_fField(
+                companyOnly ? "同时录入已归属股数" : "同时录入首笔状态",
+                "withStatus",
+                `<input id="withStatus" name="withStatus" type="checkbox" ${
+                  draft.withStatus ? "checked" : ""
+                }>`,
+                true
+              )}${details}</div><div class="panel-actions"><button class="secondary" type="button" onclick="closeSheet()">取消</button><button class="primary" type="submit">${companyOnly ? "创建公司" : "创建项目"}</button></div></form>`
+            );
+            const form = document.getElementById("new-account-form");
+            if (!form) return;
+            form.querySelector("#kind")?.addEventListener("change", (e) => {
+              const d = Object.fromEntries(new FormData(form).entries());
+              d.name = form.elements.name.value;
+              d.institution = form.elements.institution.value;
+              d.withStatus = form.elements.withStatus.checked;
+              d.at = form.elements.at?.value || _fNow();
+              draw(e.target.value, d);
+            });
+            form.querySelector("#withStatus").addEventListener("change", (e) => {
+              form.querySelector("#new-account-details").hidden = !e.target.checked;
+            });
+            form.addEventListener("submit", (e) => {
+              e.preventDefault();
+              const fail = (msg) => {
+                const el = form.querySelector("#new-account-error");
+                el.textContent = msg;
+                el.hidden = false;
+              };
+              const name = form.elements.name.value.trim();
+              if (!name) return fail("请填写项目名称。");
+              if (
+                isEquity &&
+                ledger.accounts.some((a) => a.kind === "private_equity" && a.name === name)
+              )
+                return fail("这家公司已经建档，可在内部股页展开查看。");
+              const accountKind =
+                kind === "private_equity" ? "private_equity" : kind === "loan" ? "loan" : "cash";
+              const isInvestment = kind === "bank_investment" || kind === "security";
+              const account = {
+                id: _fId().replace(/^r-/, "a-"),
+                kind: isInvestment ? "investment" : accountKind,
+                name,
+                ...(form.elements.institution.value.trim()
+                  ? { institution: form.elements.institution.value.trim() }
+                  : {}),
+                ...(!isEquity ? { currency: form.elements.accountCurrency.value } : {}),
+                ...(kind === "bank_investment" && form.elements.category.value.trim()
+                  ? { category: form.elements.category.value.trim() }
+                  : {}),
+                ...(kind === "security" ? { category: "stock" } : {}),
+              };
+              const records = [];
+              if (form.elements.withStatus.checked) {
+                const at = form.elements.at.value;
+                if (!at || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}$/.test(at))
+                  return fail("请填写有效状态时间。");
+                const base = { id: _fId(), at, account: account.id };
+                const num = (v) => v !== "" && Number.isFinite(Number(v)) && Number(v) >= 0;
+                if (isEquity) {
+                  const vested = form.elements.vestedShares.value,
+                    unvested = form.elements.unvestedShares?.value ?? "";
+                  if (!num(vested) || (unvested !== "" && !num(unvested)))
+                    return fail("股数必须填写已归属数量，且不能小于 0。");
+                  records.push({
+                    ...base,
+                    type: "equity_balance",
+                    vestedShares: vested,
+                    ...(unvested !== "" ? { unvestedShares: unvested } : {}),
+                  });
+                } else if (isLoan) {
+                  const principal = form.elements.principal.value,
+                    rate = form.elements.annualRatePct.value;
+                  if (!num(principal) || !num(rate)) return fail("贷款状态需填写非负本金和年利率。");
+                  records.push({ ...base, type: "loan_balance", principal, annualRatePct: rate });
+                } else {
+                  const amount = form.elements.amount.value;
+                  if (!num(amount)) return fail("余额或估值需填写非负金额。");
+                  records.push({ ...base, type: "balance", amount });
+                }
+              }
+              if (ledger.accounts.some((a) => a.id === account.id))
+                return fail("项目 ID 冲突，请重试。");
+              ledger.accounts.push(account);
+              if (isLoan) specialId = account.id;
+              commitRecords(records);
+            });
+          };
+          draw(initial);
+        }
+
+        window.showEntry = showEntry;
+        window.showCheck = showCheck;
+        window.showEquityPrices = showEquityPrices;
+        window.showNewAccount = showNewAccount;
+      })();
+
+      const $ = (id) => document.getElementById(id);
+      const esc = (v) =>
+        String(v ?? "").replace(
+          /[&<>"']/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])
+        );
+      const icons = {
+        grid:
+          '<rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/>',
+        wallet:
+          '<path d="M3 7V5.8A2 2 0 0 1 5 4h12v3M4 7h15a1 1 0 0 1 1 1v11H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/><path d="M20 11h-5v4h5"/>',
+        list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.1M4 12h.1M4 18h.1"/>',
+        shares: '<path d="m3 9 9-5 9 5-9 5zM3 13l9 5 9-5M3 17l9 5 9-5"/>',
+        loan: '<path d="m3 10 9-7 9 7M5 9v11h14V9M10 20v-7h4v7"/>',
+        folder: '<path d="M3 7V5h6l2 2h9v12H3z"/>',
+        file: '<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/>',
+        plus: '<path d="M12 5v14M5 12h14"/>',
+        check: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/>',
+        right: '<path d="m9 5 7 7-7 7"/>',
+        chev: '<path d="m7 10 5 5 5-5"/>',
+        more:
+          '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+        bank: '<path d="m3 8 9-5 9 5zM5 11v7M10 11v7M15 11v7M20 11v7M3 21h18"/>',
+        trend: '<path d="m3 17 6-6 4 3 8-9M16 5h5v5"/>',
+        swap: '<path d="M3 8h16l-4-4M21 16H5l4 4"/>',
+        in: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
+        out: '<path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/>',
+        save: '<path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/>',
+        coin: '<circle cx="12" cy="12" r="9"/><path d="m9 8 3 4 3-4m-6 5h6m-3-1v5"/>',
+      };
+      function glyph(name) {
+        return (
+          '<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24">' +
+          (icons[name] || icons.file) +
+          "</svg>"
+        );
+      }
+      const mark = '<img class="brandmark" src="../assets/brand/touch-icon.png" alt="">';
+      const screens = {
+        overview: ["资产总览", "grid"],
+        accounts: ["资产账户", "wallet"],
+        records: ["记录明细", "list"],
+        equity: ["内部股", "shares"],
+        loans: ["贷款", "loan"],
+      };
+      const categories = { all: "全部类别", cash: "银行活期", wealth: "银行理财", stock: "股票投资" };
+      const chartColors = { blue: "#365fa7", teal: "#48817e", amber: "#aa662f" };
+      const palette = { cash: chartColors.teal, wealth: chartColors.blue, stock: chartColors.amber };
+      const names = {
+        salary: "工资到账",
+        expense: "日常消费",
+        buy: "买入 / 转入",
+        redeem: "赎回 / 转出",
+        payout: "分红派息",
+        transfer: "账户转账",
+        fx: "换汇",
+        grant: "股份授予",
+        vest: "股份归属",
+        balance: "余额核对",
+        loan_balance: "贷款核对",
+        loan_payment: "偿还贷款本金",
+        equity_balance: "股数核对",
+        equity_price: "股价更新",
+      };
+      const ico = {
+        salary: "in",
+        expense: "out",
+        buy: "out",
+        redeem: "in",
+        payout: "in",
+        transfer: "swap",
+        fx: "swap",
+        grant: "shares",
+        vest: "shares",
+        balance: "check",
+        equity_balance: "shares",
+        equity_price: "trend",
+        loan_balance: "loan",
+        loan_payment: "loan",
+      };
+      const money = (n, d = 2) =>
+        Number(n || 0).toLocaleString("zh-CN", { minimumFractionDigits: d, maximumFractionDigits: d });
+      const shareCount = (n) => Number(n || 0).toLocaleString("zh-CN", { maximumSignificantDigits: 15 });
+      const equityValue = (shares, price) => Number((shares * price).toPrecision(15));
+      const quoteMoney = (value, code, unitPrice = false) =>
+        code + " " + new Intl.NumberFormat("zh-CN", {
+          minimumFractionDigits: 2, maximumFractionDigits: unitPrice ? 20 : 2,
+        }).format(value);
+      const sym = (c) => ({ CNY: "¥", USD: "$", HKD: "HK$" }[c] || c + " ");
+      const signed = (v, c = currency) => (v > 0 ? "+" : v < 0 ? "−" : "") + sym(c) + money(Math.abs(v));
+      const asDate = (t) => (t || "").slice(0, 10).replaceAll("-", ".");
+      const typeOf = (a) =>
+        a?.kind === "cash"
+          ? "cash"
+          : a?.kind === "investment"
+          ? a.category === "stock"
+            ? "stock"
+            : "wealth"
+          : a?.kind;
+      let ledger = JSON.parse(JSON.stringify(seedLedger)),
+        currency = "CNY",
+        page = "overview",
+        period = "year",
+        category = "all",
+        metric = "asset",
+        accountFilter = "all",
+        recordFilter = "all",
+        institution = "",
+        specialId = "",
+        custom = null,
+        seq = 0,
+        edited = false;
+      let chartJob = null,
+        focusOrigin = null,
+        ledgerName = "示例账本",
+        analysisInstitution = "",
+        productClass = "",
+        directorySelected = false;
+      function getAccount(id) {
+        return ledger.accounts.find((a) => a.id === id);
+      }
+      function touches(r, ids) {
+        return ["account", "cashAccount", "from", "to"].some((k) => ids.includes(r[k]));
+      }
+      function currencies() {
+        const list = [...new Set(ledger.accounts.map((a) => a.currency).filter(Boolean))];
+        return list.length ? list : [currency];
+      }
+      function accs() {
+        return ledger.accounts.filter(
+          (a) => a.currency === currency && ["cash", "investment"].includes(a.kind)
+        );
+      }
+      function lastAt() {
+        return ledger.records.reduce(
+          (max, r) => (r.type !== "equity_price" && r.at > max ? r.at : max),
+          ""
+        ) || "2026-11-30T00:00";
+      }
+      function getRange() {
+        const last = lastAt().slice(0, 10);
+        if (period === "custom" && custom) return custom;
+        const start = new Date(last + "T12:00:00Z");
+        start.setUTCDate(1);
+        start.setUTCMonth(start.getUTCMonth() - ({ year: 11, half: 5, month: 0 }[period] ?? 11));
+        return [start.toISOString().slice(0, 10), last];
+      }
+      function dateBefore(day) {
+        const d = new Date(day + "T00:00:00Z");
+        d.setUTCDate(d.getUTCDate() - 1);
+        return d.toISOString().slice(0, 10) + "T23:59";
+      }
+      function currentScope() {
+        const [from, to] = getRange();
+        return { from, to, at: to + "T23:59", before: dateBefore(from) };
+      }
+      function valueOf(s, accounts) {
+        return accounts.reduce((sum, a) => sum + (s.balances[a.id] || 0), 0);
+      }
+      function opts(items, selected) {
+        return items
+          .map(
+            ([v, n]) =>
+              '<option value="' +
+              esc(v) +
+              '" ' +
+              (v === selected ? "selected" : "") +
+              ">" +
+              esc(n) +
+              "</option>"
+          )
+          .join("");
+      }
+      function navButton(key, mobile = false) {
+        let [label, icon] = screens[key];
+        if (mobile)
+          label = {
+            overview: "总览",
+            accounts: "账户",
+            records: "记录",
+            equity: "内部股",
+            loans: "贷款",
+          }[key];
+        return (
+          '<button class="' +
+          (mobile ? "" : "nav-item ") +
+          (key === page ? "on" : "") +
+          '" onclick="go(\'' +
+          key +
+          "')\" " +
+          (key === page ? 'aria-current="page"' : "") +
+          ">" +
+          glyph(icon) +
+          label +
+          "</button>"
+        );
+      }
+      function go(p) {
+        closeSheet();
+        page = p;
+        specialId = "";
+        render();
+        window.scrollTo(0, 0);
+      }
+      function openSheet(title, html) {
+        if ($("shade").hidden) focusOrigin = document.activeElement;
+        $("sheetTitle").textContent = title;
+        $("sheetBody").innerHTML = html;
+        $("shade").hidden = false;
+        document.body.style.overflow = "hidden";
+        $("shade").querySelector(".sheet").scrollTop = 0;
+        $("shade").querySelector("button").focus();
+      }
+      function closeSheet() {
+        if ($("shade").hidden) return;
+        $("shade").hidden = true;
+        $("sheetBody").replaceChildren();
+        document.body.style.overflow = "";
+        if (focusOrigin?.isConnected) focusOrigin.focus();
+        focusOrigin = null;
+      }
+      $("shade").addEventListener("click", (e) => {
+        if (e.target === $("shade")) closeSheet();
+      });
+      document.addEventListener("keydown", (e) => {
+        if ($("shade").hidden) return;
+        if (e.key === "Escape") closeSheet();
+        if (e.key === "Tab") {
+          const f = [
+            ...$("shade").querySelectorAll('button,select,input,textarea,[tabindex="0"]'),
+          ].filter((x) => !x.disabled && x.getClientRects().length);
+          if (!f.length) return;
+          if (e.shiftKey && document.activeElement === f[0]) {
+            e.preventDefault();
+            f.at(-1).focus();
+          } else if (!e.shiftKey && document.activeElement === f.at(-1)) {
+            e.preventDefault();
+            f[0].focus();
+          }
+        }
+      });
+      let toastTimer;
+      function notify(msg) {
+        $("toast").textContent = msg;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          $("toast").textContent = "";
+        }, 2800);
+      }
+      function commitRecords(rs, editId = "") {
+        if (editId) {
+          const index = ledger.records.findIndex((r) => r.id === editId);
+          if (index < 0) return;
+          ledger.records[index] = rs[0];
+        } else ledger.records.push(...rs);
+        ledger.formatVersion = ledgerVersion;
+        invalidateHistory(ledger);
+        edited = true;
+        closeSheet();
+        render();
+        notify(
+          editId
+            ? "已保存修改并更新后续统计"
+            : rs.length
+            ? "已保存 " + rs.length + " 条记录"
+            : "账户已建立"
+        );
+      }
+      function changeCurrency(c) {
+        currency = c;
+        institution = "";
+        analysisInstitution = "";
+        productClass = "";
+        category = "all";
+        accountFilter = "all";
+        specialId = "";
+        render();
+      }
+      function currencySelect() {
+        return (
+          '<select class="select" aria-label="显示币种" onchange="changeCurrency(this.value)">' +
+          opts(
+            currencies().map((c) => [
+              c,
+              c + " · " + ({ CNY: "人民币", USD: "美元", HKD: "港币" }[c] || c),
+            ]),
+            currency
+          ) +
+          "</select>"
+        );
+      }
+      function changePeriod(p) {
+        if (p !== "custom") {
+          period = p;
+          render();
+          return;
+        }
+        const [from, to] = getRange();
+        openSheet(
+          "自定义时间区间",
+          '<form class="stack" id="rangeForm"><label class="field">开始日期<input type="date" name="from" required value="' +
+            from +
+            '"></label><label class="field">结束日期<input type="date" name="to" required value="' +
+            to +
+            '"></label><button class="primary">应用区间</button></form>'
+        );
+        $("rangeForm").onsubmit = (e) => {
+          e.preventDefault();
+          const a = e.target.from.value,
+            b = e.target.to.value;
+          if (a > b) {
+            notify("结束日期须晚于或等于开始日期");
+            return;
+          }
+          custom = [a, b];
+          period = "custom";
+          closeSheet();
+          render();
+        };
+      }
+      function periodSelect() {
+        return (
+          '<select class="select" aria-label="趋势时间范围" onchange="changePeriod(this.value)">' +
+          opts(
+            [
+              ["month", "近一月"],
+              ["half", "近半年"],
+              ["year", "近一年"],
+              ["custom", "自定义"],
+            ],
+            period
+          ) +
+          "</select>"
+        );
+      }
+      function header(title, sub, actions) {
+        return (
+          '<div class="pagehead"><div><h1>' +
+          title +
+          "</h1>" +
+          (sub ? "<p>" + esc(sub) + "</p>" : "") +
+          '</div><div class="toolbar">' +
+          actions +
+          "</div></div>"
+        );
+      }
+      function button(label, icon, cmd, cls = "secondary") {
+        return '<button class="' + cls + '" onclick="' + cmd + '">' + glyph(icon) + label + "</button>";
+      }
+      function secureArg(s) {
+        return esc(JSON.stringify(String(s)));
+      }
+      function renderShell() {
+        $("sidebar").innerHTML =
+          '<div class="brand">' +
+          mark +
+          '朕的钱</div><div class="navlabel">工作台</div>' +
+          ["overview", "accounts", "records"].map((k) => navButton(k)).join("") +
+          '<div class="navlabel">独立记录</div>' +
+          ["equity", "loans"].map((k) => navButton(k)).join("") +
+          '<div class="sidefile"><button class="filebutton" onclick="files()">' +
+          glyph("folder") +
+          "<span>" +
+          esc(ledgerName) +
+          '<small>本地账本文件</small></span><span class="filetail">' +
+          glyph("more") +
+          "</span></button></div>";
+        $("mobile").innerHTML = Object.keys(screens)
+          .map((k) => navButton(k, true))
+          .join("");
+        $("top").innerHTML =
+          '<div class="crumb">' +
+          glyph("folder") +
+          "<span>" +
+          esc(ledgerName) +
+          "</span><span>/</span><b>" +
+          screens[page][0] +
+          '</b></div><button class="mobilebrand" onclick="files()">' +
+          mark +
+          "朕的钱 " +
+          glyph("chev") +
+          '</button><button class="status" onclick="files()"><i></i>' +
+          (edited ? "本次有修改" : "本地设计预览") +
+          " " +
+          glyph("file") +
+          "</button>";
+      }
+      function fmtMetric(n, main = false) {
+        const [whole, dec] = money(Math.abs(n)).split(".");
+        const tone = main ? " large" : n > 0 ? " pos" : n < 0 ? " neg" : "";
+        return (
+          '<div class="k-value' + tone + '">' +
+          (main && n < 0 ? "−" : "") +
+          '<span class="symbol">' +
+          esc(sym(currency)) +
+          "</span>" +
+          whole +
+          '<span class="decimal">.' +
+          dec +
+          "</span></div>"
+        );
+      }
+      function direction(n) {
+        return n > 0
+          ? ' <span class="pos" role="img" aria-label="上升">↑</span>'
+          : n < 0
+            ? ' <span class="neg" role="img" aria-label="下降">↓</span>'
+            : "";
+      }
+      function timeText(at = lastAt()) {
+        const d = at.slice(0, 10).split("-");
+        return "截至 " + d[0] + " 年 " + Number(d[1]) + " 月 " + Number(d[2]) + " 日";
+      }
+      function catSelect() {
+        return (
+          '<select class="select" aria-label="趋势资产类别" onchange="category=this.value;render()">' +
+          opts(Object.entries(categories), category) +
+          "</select>"
+        );
+      }
+      function institutionSelect() {
+        const labels = [
+          ...new Set(
+            accs()
+              .map((a) => a.institution)
+              .filter(Boolean)
+          ),
+        ];
+        return (
+          '<select class="select" aria-label="趋势机构" onchange="analysisInstitution=this.value;render()">' +
+          opts([["", "全部机构"], ...labels.map((n) => [n, n])], analysisInstitution) +
+          "</select>"
+        );
+      }
+      function recordAmount(r) {
+        if (r.type === "equity_price") return quoteMoney(r.price, r.currency, true);
+        if (r.type === "fx") {
+          const out = getAccount(r.from),
+            into = getAccount(r.to);
+          return (
+            sym(out.currency) +
+            money(r.fromAmount, 2) +
+            " → " +
+            sym(into.currency) +
+            money(r.toAmount, 2)
+          );
+        }
+        if (["grant", "vest", "equity_balance"].includes(r.type))
+          return shareCount(r.shares ?? r.vestedShares) + " 股";
+        const a = getAccount(r.cashAccount || r.account || r.from);
+        return sym(a?.currency || currency) + money(r.principal ?? r.amount);
+      }
+      function recName(r) {
+        if (r.type === "balance") {
+          const a = getAccount(r.account);
+          return a?.kind === "investment" ? "估值核对" : "余额核对";
+        }
+        return names[r.type] || r.type;
+      }
+      function destination(r) {
+        if (r.from) return [getAccount(r.from)?.name, getAccount(r.to)?.name].join(" → ");
+        return [getAccount(r.account)?.name, getAccount(r.cashAccount)?.name]
+          .filter(Boolean)
+          .join(" · ");
+      }
+      function recTable(list, cap = 100, showAccount = true) {
+        if (!list.length) return '<p class="empty">这个范围内还没有记录</p>';
+        return (
+          '<div class="tablewrap"><table class="table"><thead><tr><th>记录</th>' +
+          (showAccount ? '<th class="hide-sm">账户 / 项目</th>' : "") +
+          '<th class="hide-sm">发生时间</th><th>记录值</th></tr></thead><tbody>' +
+          list
+            .slice(0, cap)
+            .map(
+              (r) =>
+                '<tr class="click" tabindex="0" data-record="' +
+                esc(r.id) +
+                '"><td><div class="cellname"><span class="cell-icon ' +
+                (["fx", "buy", "redeem"].includes(r.type) ? "alt" : "") +
+                '">' +
+                glyph(ico[r.type]) +
+                "</span><span>" +
+                esc(recName(r)) +
+                '<small class="mobile-only">' +
+                esc(asDate(r.at)) +
+                '</small></span></div></td>' +
+                (showAccount ? '<td class="hide-sm">' + esc(destination(r)) + '</td>' : "") +
+                '<td class="hide-sm nums">' +
+                esc(asDate(r.at)) +
+                " " +
+                r.at.slice(11) +
+                '</td><td class="amount">' +
+                esc(recordAmount(r)) +
+                "</td></tr>"
+            )
+            .join("") +
+          "</tbody></table></div>"
+        );
+      }
+      function lineInfo(k, v) {
+        return '<div class="info-line"><span>' + esc(k) + "</span><strong>" + esc(v) + "</strong></div>";
+      }
+      function recordDetail(id) {
+        const r = ledger.records.find((e) => e.id === id);
+        if (!r) return;
+        const event = replay(ledger).events.find((e) => e.id === id) || r;
+        let lines =
+          (r.type === "equity_price" ? lineInfo("报价日期", r.at.slice(0, 10)) : lineInfo("发生时间", r.at.replace("T", "　"))) +
+          lineInfo("关联账户", destination(r)) +
+          lineInfo(r.type === "equity_price" ? "每股价格" : "记录值", recordAmount(r));
+        if (r.type === "fx")
+          lines += lineInfo(
+            "本笔成交价",
+            r.rate + " " + getAccount(r.from).currency + " / " + getAccount(r.to).currency
+          );
+        if (r.type === "loan_balance") lines += lineInfo("贷款年利率", r.annualRatePct + "%");
+        if (page !== "equity" && r.unvestedShares != null)
+          lines += lineInfo("待归属", shareCount(r.unvestedShares) + " 股");
+        if (event.income) lines += lineInfo("计入收入", signed(event.income, event.currency));
+        if (event.expense) lines += lineInfo("计入消费", signed(event.expense, event.currency));
+        if (event.profit) lines += lineInfo("计入投资盈亏", signed(event.profit, event.currency));
+        if (r.scheduleId) lines += lineInfo("来源", "周期计划 · 原到期日 " + r.dueOn);
+        if (r.note) lines += lineInfo("备注", r.note);
+        const edit = r.type === "equity_price"
+          ? "showEquityPrices(" + secureArg(r.id) + ")"
+          : ["balance", "loan_balance", "equity_balance"].includes(r.type)
+          ? "showCheck(" + secureArg(r.account) + "," + secureArg(r.id) + ")"
+          : "showEntry(" + secureArg(r.type) + ",''," + secureArg(r.id) + ")";
+        openSheet(
+          recName(r),
+          '<div class="info-list">' +
+            lines +
+            '</div><div class="panel-actions"><button class="primary" onclick="' +
+            edit +
+            '">修改记录</button><button class="secondary" onclick="closeSheet()">关闭</button></div>'
+        );
+      }
+      function stateTrend(events, accounts, measure) {
+        const ids = accounts.map((a) => a.id);
+        return events
+          .filter((r) => touches(r, ids))
+          .map((r) => {
+            const state = replay(ledger, r.at, false);
+            return { at: r.at, id: r.id, value: measure ? measure(state, r) : valueOf(state, accounts) };
+          })
+          .filter((p, i, a) => p.at !== a[i + 1]?.at);
+      }
+      function monthly(events, field, qualifies) {
+        const map = new Map();
+        for (const e of events) {
+          if (!qualifies(e)) continue;
+          const k = e.at.slice(0, 7),
+            last = map.get(k);
+          map.set(k, { at: e.at, id: e.id, value: (last?.value || 0) + e[field] });
+        }
+        return [...map.values()];
+      }
+      function chartHTML(series, extra) {
+        return (
+          '<div class="trend-chart"><div class="legend">' +
+          series
+            .map(
+              (s) =>
+                '<span><i class="dot" style="background:' + s.color + '"></i>' + esc(s.name) + "</span>"
+            )
+            .join("") +
+          '</div><div class="graph"><canvas tabindex="0" role="img" aria-label="' +
+          esc(series.map((s) => s.name).join("、") + "趋势，左右方向键选择记录") +
+          '"></canvas><div class="plot-tip"></div></div><div class="chart-footer"><span class="chart-range" role="status">' +
+          esc(extra) +
+          '</span><span class="chart-pointer-hint">Ctrl/⌘ + 滚轮缩放</span></div></div>'
+        );
+      }
+      function bindChart(series, range, unit = "money", monthMode = false) {
+        let repaint;
+        chartJob = () => {
+          if (repaint) return repaint();
+          const canvas = document.querySelector("#main .trend-chart canvas");
+          if (!canvas) return;
+          const format = (v) => (unit === "shares" ? money(v, 0) + " 股" : sym(currency) + money(v));
+          const axisFormat = (v) =>
+            Math.abs(v) >= 10000 ? +(v / 10000).toFixed(2) + "万" : String(+v.toFixed(1));
+          repaint = drawTrend(canvas, series, {
+            from: range.from,
+            to: range.to,
+            format,
+            axisFormat,
+            onPoint: (p, line) => {
+              if (!p.id) return;
+              if (monthMode) {
+                const mo = p.at.slice(0, 7);
+                let list = replay(ledger).events.filter(
+                  (r) =>
+                    r.at.startsWith(mo) &&
+                    r.at >= range.from &&
+                    r.at <= range.at &&
+                    r.currency === currency
+                );
+                if (metric === "profit")
+                  list = list.filter(
+                    (r) =>
+                      line.accountIds?.includes(r.account) &&
+                      (r.type === "payout" || (r.type === "balance" && r.hasOpening))
+                  );
+                else
+                  list = list.filter((r) => (line.name === "收入" ? r.income !== 0 : r.expense !== 0));
+                openSheet(
+                  mo + " · " + line.name,
+                  '<div class="bignum">' + esc(format(p.value)) + "</div>" + recTable(list.reverse())
+                );
+                bindRows($("sheetBody"));
+              } else recordDetail(p.id);
+            },
+          });
+        };
+      }
+      function overview() {
+        const range = currentScope(),
+          current = replay(ledger, range.at),
+          assets = accs(),
+          assetIds = assets.map((a) => a.id);
+        const ev = current.events.filter((r) => r.at >= range.from);
+        const today = todayDay(),
+          asOf = today + "T23:59";
+        const previousYear = Number(today.slice(0, 4)) - 1;
+        const anniversary = new Date(previousYear + today.slice(4) + "T12:00:00Z");
+        if (anniversary.getUTCMonth() + 1 !== Number(today.slice(5, 7))) anniversary.setUTCDate(0);
+        const baselineAt = anniversary.toISOString().slice(0, 10) + "T23:59";
+        const latest = replay(ledger, asOf),
+          baseline = replay(ledger, baselineAt);
+        const totalNow = valueOf(latest, assets);
+        const knownOpening = baseline.events.some((r) => touches(r, assetIds));
+        const annualChange = totalNow - valueOf(baseline, assets);
+        const annualProfit = latest.events.reduce(
+          (sum, r) => sum + (r.at > baselineAt && r.currency === currency ? r.profit : 0),
+          0
+        );
+        const total = valueOf(current, assets),
+          group = assets.filter(
+            (a) =>
+              (category === "all" || typeOf(a) === category) &&
+              (!analysisInstitution || a.institution === analysisInstitution)
+          );
+        let series,
+          foot = asDate(range.from) + " — " + asDate(range.to) + "　·　选择数据点可查看记录";
+        if (metric === "asset")
+          series = [
+            {
+              name:
+                (analysisInstitution ? analysisInstitution + " · " : "") +
+                (category === "all" ? "资产总额" : categories[category]),
+              color: chartColors.blue,
+              points: stateTrend(ev, group),
+            },
+          ];
+        if (metric === "profit") {
+          const kinds = [
+            { category: "wealth", name: "银行理财" },
+            { category: "stock", name: "股票" },
+          ];
+          series = kinds
+            .filter((item) => category === "all" || category === item.category)
+            .map((item) => {
+              const ids = group.filter((a) => typeOf(a) === item.category).map((a) => a.id);
+              return {
+                name: item.name,
+                color: palette[item.category],
+                accountIds: ids,
+                points: monthly(
+                  ev,
+                  "profit",
+                  (r) =>
+                    ids.includes(r.account) &&
+                    (r.type === "payout" || (r.type === "balance" && r.hasOpening))
+                ),
+              };
+            })
+            .filter((line) => line.accountIds.length);
+        }
+        if (metric === "flow") {
+          series = [
+            {
+              name: "收入",
+              color: chartColors.blue,
+              points: monthly(
+                ev,
+                "income",
+                (r) => r.currency === currency && ["salary", "payout"].includes(r.type)
+              ),
+            },
+            {
+              name: "消费",
+              color: chartColors.amber,
+              points: monthly(
+                ev,
+                "expense",
+                (r) =>
+                  r.currency === currency &&
+                  (r.type === "expense" || (r.type === "balance" && r.expense !== 0))
+              ),
+            },
+          ];
+        }
+        const vals = Object.keys(palette).map((key) => [
+          key,
+          valueOf(
+            current,
+            assets.filter((a) => typeOf(a) === key)
+          ),
+        ]);
+        let pc = 0;
+        const slices = vals
+          .filter((x) => x[1] > 0)
+          .map(([k, v]) => {
+            const start = pc;
+            pc += (v / total) * 100;
+            return palette[k] + " " + start + "% " + pc + "%";
+          });
+        const alloc =
+          '<div class="allocinner"><div class="ringbox"><div class="ring" style="background:' +
+          (slices.length ? "conic-gradient(from -90deg," + slices.join(",") + ")" : "var(--line)") +
+          '"><div class="ringcore"><strong>' +
+          vals.filter((x) => x[1] > 0).length +
+          "</strong><small>资产类别</small></div></div></div><div>" +
+          vals
+            .map(
+              ([k, v]) =>
+                '<button class="allocation" onclick="accountFilter=\'' +
+                k +
+                '\';go(\'accounts\')"><span class="cat-label"><i class="dot" style="background:' +
+                palette[k] +
+                '"></i>' +
+                categories[k] +
+                '</span><span class="nums">' +
+                esc(sym(currency)) +
+                money(v, 0) +
+                '<span class="share">' +
+                (total ? Math.round((v / total) * 100) : 0) +
+                "%</span></span></button>"
+            )
+            .join("") +
+          "</div></div>";
+        const action =
+          currencySelect() +
+          button("核对余额", "check", "showCheck()") +
+          button("记一笔", "plus", "showEntry()", "primary");
+        bindChart(series, range, "money", metric !== "asset");
+        return (
+          header("资产总览", timeText(today), action) +
+          '<section class="hero"><div class="metric"><div class="k-title">当前资产总额 <span class="unit-pill">' +
+          esc(currency) +
+          "</span></div>" +
+          fmtMetric(totalNow, true) +
+          '<p class="k-note">当前币种的活期余额、理财和证券账户市值之和</p></div>' +
+          '<div class="metric side"><div class="k-title">近一年资产变化' +
+          (knownOpening ? direction(annualChange) : "") +
+          "</div>" +
+          (knownOpening ? fmtMetric(annualChange) : '<div class="k-value">—</div>') +
+          '<p class="k-note">' +
+          (knownOpening ? "当前资产总额减去一年前的资产总额，含工资" : "缺少一年前的资产记录") +
+          "</p></div>" +
+          '<div class="metric side"><div class="k-title">近一年投资盈亏' +
+          direction(annualProfit) +
+          "</div>" +
+          fmtMetric(annualProfit) +
+          '<p class="k-note">过去一年理财和股票的盈亏，含单独到账的理财派息</p></div></section>' +
+          '<div class="dashboard"><section class="card"><div class="card-head"><h2>趋势分析</h2>' +
+          periodSelect() +
+          '</div><div class="chart-controls"><div class="segment">' +
+          [
+            ["asset", "资产变化"],
+            ["profit", "投资盈亏"],
+            ["flow", "收支情况"],
+          ]
+            .map(
+              ([k, n]) =>
+                '<button class="' +
+                (k === metric ? "on" : "") +
+                '" onclick="metric=\'' +
+                k +
+                "';render()\">" +
+                n +
+                "</button>"
+            )
+            .join("") +
+          '</div><div class="chart-options">' +
+          (metric === "flow" ? "" : catSelect() + institutionSelect()) +
+          "</div></div>" +
+          chartHTML(series, foot) +
+          '</section><section class="card"><div class="card-head"><h2>资产分布</h2><span class="subtle">' +
+          esc(currency) +
+          "</span></div>" +
+          alloc +
+          "</section></div>"
+        );
+      }
+      function accountsPage() {
+        const state = replay(ledger);
+        const list = accs().filter(
+          (a) =>
+            (accountFilter === "all" || typeOf(a) === accountFilter) &&
+            (!institution || a.institution === institution) &&
+            (!productClass || a.category === productClass)
+        );
+        const filters =
+          '<div class="filterrow"><select class="select" aria-label="账户类别" onchange="accountFilter=this.value;productClass=String();render()">' +
+          opts(Object.entries(categories), accountFilter) +
+          '</select><select class="select" aria-label="所属机构" onchange="institution=this.value;render()">' +
+          opts(
+            [
+              ["", "全部机构"],
+              ...[
+                ...new Set(
+                  accs()
+                    .map((a) => a.institution)
+                    .filter(Boolean)
+                ),
+              ].map((n) => [n, n]),
+            ],
+            institution
+          ) +
+          "</select>" +
+          (accountFilter === "wealth"
+            ? '<select class="select" aria-label="理财产品种类" onchange="productClass=this.value;render()">' +
+              opts(
+                [
+                  ["", "全部产品种类"],
+                  ...[
+                    ...new Set(
+                      accs()
+                        .filter((a) => typeOf(a) === "wealth")
+                        .map((a) => a.category)
+                        .filter(Boolean)
+                    ),
+                  ].map((n) => [n, n]),
+                ],
+                productClass
+              ) +
+              "</select>"
+            : "") +
+          "</div>";
+        const rows = list
+          .map((a) => {
+            const last = state.events.filter((e) => touches(e, [a.id])).at(-1);
+            return (
+              '<tr tabindex="0" class="click" data-account-detail="' +
+              esc(a.id) +
+              '"><td><div class="cellname"><span class="cell-icon">' +
+              glyph(typeOf(a) === "cash" ? "bank" : "trend") +
+              "</span><span>" +
+              esc(a.name) +
+              "<small>" +
+              esc(categories[typeOf(a)]) +
+              '</small></span></div></td><td class="hide-sm">' +
+              esc(a.institution || "—") +
+              '</td><td class="hide-sm nums">' +
+              asDate(last?.at) +
+              '</td><td class="amount">' +
+              sym(currency) +
+              money(state.balances[a.id]) +
+              "</td></tr>"
+            );
+          })
+          .join("");
+        return (
+          header(
+            "资产账户",
+            timeText(),
+            currencySelect() +
+              button("新建账户", "plus", "showNewAccount()") +
+              button("核对余额", "check", "showCheck()", "primary")
+          ) +
+          '<section class="card"><div class="card-head"><h2>账户明细</h2><span class="subtle">' +
+          list.length +
+          " 个账户 · " +
+          sym(currency) +
+          money(valueOf(state, list), 2) +
+          "</span></div>" +
+          filters +
+          '<div class="tablewrap"><table class="table"><thead><tr><th>账户</th><th class="hide-sm">机构</th><th class="hide-sm">最近记录</th><th>当前价值</th></tr></thead><tbody>' +
+          rows +
+          "</tbody></table></div>" +
+          (!list.length ? '<p class="empty">没有符合筛选条件的账户</p>' : "") +
+          "</section>"
+        );
+      }
+      function accountDetail(id) {
+        const a = getAccount(id),
+          s = replay(ledger),
+          list = s.events.filter((e) => touches(e, [id])).reverse();
+        openSheet(
+          a.name,
+          '<div class="bignum">' +
+            esc(sym(a.currency)) +
+            money(s.balances[id]) +
+            '</div><p class="subtle">' +
+            esc(a.institution || "") +
+            " · " +
+            esc(categories[typeOf(a)]) +
+            '</p><div class="panel-actions">' +
+            button("核对此账户", "check", "showCheck(" + secureArg(id) + ")", "primary") +
+            '</div><h3 class="sectiongap">账户记录</h3>' +
+            recTable(list)
+        );
+        bindRows($("sheetBody"));
+      }
+      function recordsPage() {
+        const s = replay(ledger),
+          ids = accs().map((a) => a.id);
+        const list = s.events
+          .filter(
+            (e) =>
+              touches(e, ids) &&
+              (recordFilter === "all" ||
+                (recordFilter === "status"
+                  ? e.type === "balance"
+                  : recordFilter === "flow"
+                  ? e.type !== "balance"
+                  : e.type === recordFilter))
+          )
+          .reverse();
+        return (
+          header(
+            "记录明细",
+            "按发生时间倒序排列",
+            currencySelect() + button("记一笔", "plus", "showEntry()", "primary")
+          ) +
+          '<section class="card"><div class="card-head"><h2>账本记录</h2><span class="subtle">' +
+          list.length +
+          ' 条</span></div><div class="filterrow"><select class="select" aria-label="记录类型筛选" onchange="recordFilter=this.value;render()">' +
+          opts(
+            [
+              ["all", "全部记录"],
+              ["status", "状态核对"],
+              ["flow", "全部流水"],
+              ["salary", "工资"],
+              ["expense", "消费"],
+              ["buy", "买入 / 转入"],
+              ["redeem", "赎回 / 转出"],
+              ["payout", "分红派息"],
+              ["fx", "逐笔换汇"],
+              ["transfer", "同币种转账"],
+            ],
+            recordFilter
+          ) +
+          "</select></div>" +
+          recTable(list, 10000) +
+          "</section>"
+        );
+      }
+      function showSpecialSchedule(id, isEquity) {
+        const today = todayDay(),
+          type = isEquity ? "vest" : "loan_payment";
+        const field = (label, name, input) =>
+          `<div class="field full"><label for="${name}">${label}</label>${input}</div>`;
+        openSheet(
+          isEquity ? "新增归属计划" : "新增还款计划",
+          `<form id="special-schedule-form"><p class="subtle" id="special-schedule-error" role="alert" hidden></p><div class="form-grid">
+            ${field(
+              "开始日期",
+              "startDate",
+              `<input id="startDate" name="startDate" type="date" required value="${today}">`
+            )}
+            ${field(
+              "结束日期",
+              "endDate",
+              `<input id="endDate" name="endDate" type="date" required value="${today}">`
+            )}
+            ${field(
+              "首次发生日期",
+              "firstDue",
+              `<input id="firstDue" name="firstDue" type="date" required value="${today}">`
+            )}
+            ${field(
+              "间隔（月）",
+              "intervalMonths",
+              `<input id="intervalMonths" name="intervalMonths" type="number" min="1" step="1" required value="${
+                isEquity ? 3 : 1
+              }">`
+            )}
+            ${field(
+              isEquity ? "每期归属股数" : "每期偿还本金",
+              "amount",
+              `<input id="amount" name="amount" type="number" min="0.000001" step="any" required>`
+            )}
+          </div><div class="panel-actions"><button class="secondary" type="button" onclick="closeSheet()">取消</button><button class="primary" type="submit">保存计划</button></div></form>`
+        );
+        document.getElementById("special-schedule-form")?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const form = e.currentTarget,
+            data = Object.fromEntries(new FormData(form).entries()),
+            error = form.querySelector("#special-schedule-error"),
+            dates = [data.startDate, data.endDate, data.firstDue],
+            interval = Number(data.intervalMonths),
+            amount = Number(data.amount);
+          if (
+            dates.some((d) => !/^\d{4}-\d{2}-\d{2}$/.test(d)) ||
+            data.startDate > data.endDate ||
+            data.firstDue < data.startDate ||
+            data.firstDue > data.endDate ||
+            !Number.isInteger(interval) ||
+            interval < 1 ||
+            !Number.isFinite(amount) ||
+            amount <= 0
+          ) {
+            error.textContent = "请检查日期范围、首次发生日期、正整数间隔和正数金额。";
+            error.hidden = false;
+            return;
+          }
+          addSchedule({
+            id:
+              "s-" +
+              (globalThis.crypto?.randomUUID?.() ||
+                Date.now().toString(36) + Math.random().toString(36).slice(2)),
+            type,
+            account: id,
+            ...data,
+            intervalMonths: interval,
+            amount: data.amount,
+          });
+        });
+      }
+      function schedulePanel(account, isEquity) {
+        const plans = (ledger.schedules || []).filter((p) => p.account === account.id);
+        const rows = plans
+          .map((p) => {
+            const dates = scheduleDates(p);
+            const next = dates.find((day) => day > todayDay());
+            const count = ledger.records.filter((r) => r.scheduleId === p.id).length;
+            const action = isEquity
+              ? "归属 " + p.amount + " 股"
+              : "还本金 " + sym(account.currency) + money(p.amount);
+            return (
+              '<div class="planrow"><div><strong>每 ' +
+              p.intervalMonths +
+              " 个月" +
+              action +
+              '</strong><p class="subtle">' +
+              esc(p.startDate) +
+              " 至 " +
+              esc(p.endDate) +
+              " · 首期 " +
+              esc(p.firstDue) +
+              "</p></div><div><strong>" +
+              (next ? "下期 " + esc(next) : "已到末期") +
+              '</strong><p class="subtle">已生成 ' +
+              count +
+              " 条记录</p></div></div>"
+            );
+          })
+          .join("");
+        return (
+          '<section class="card sectiongap"><div class="card-head"><h2>周期计划</h2>' +
+          button(
+            "新增计划",
+            "plus",
+            "showSpecialSchedule(" + secureArg(account.id) + "," + isEquity + ")",
+            "smallbtn"
+          ) +
+          "</div>" +
+          (rows || '<p class="subtle">还没有周期计划。</p>') +
+          "</section>"
+        );
+      }
+      function equityPage() {
+        const companies = ledger.accounts.filter((a) => a.kind === "private_equity"),
+          expandedId = $("main").querySelector(".equity-company[open]")?.dataset.company,
+          disabled = companies.length ? "" : " disabled",
+          actions =
+            '<button class="primary" onclick="addEquity()"' +
+            disabled + ">" + glyph("plus") + "记归属</button>" +
+            button("新增公司", "plus", "showNewAccount('private_equity')") +
+            '<button class="secondary" onclick="showEquityPrices()"' +
+            disabled + ">" + glyph("trend") + "更新股价</button>";
+        if (!companies.length)
+          return (
+            header("内部股", "", actions) +
+            '<section class="card"><p class="empty">还没有内部股公司</p></section>'
+          );
+
+        const current = replay(ledger, todayDay() + "T23:59", false),
+          records = replay(ledger).events.filter((r) =>
+            ["vest", "equity_balance", "payout", "equity_price"].includes(r.type)
+          );
+        return (
+          header("内部股", "", actions) +
+          '<section class="card equity-list" aria-label="公司持股">' +
+          companies
+            .map((a) => {
+              const id = secureArg(a.id),
+                balance = current.balances[a.id],
+                quote = current.quotes[a.id],
+                history = records.filter((r) => r.account === a.id).reverse();
+              return (
+                '<details class="equity-company" name="equity-companies" data-company="' +
+                esc(a.id) +
+                '"' +
+                (expandedId === a.id ? " open" : "") +
+                '><summary><span><span class="subtle">公司</span><strong>' +
+                esc(a.name) +
+                '</strong></span><span class="nums"><span class="subtle">已归属股数</span>' +
+                shareCount(balance) +
+                ' 股</span><span class="nums"><span class="subtle">当前股价</span>' +
+                (quote ? esc(quoteMoney(quote.price, quote.currency, true)) : "") +
+                '</span><span class="nums"><span class="subtle">持股价值</span>' +
+                (quote ? esc(quoteMoney(equityValue(balance, quote.price), quote.currency)) : "") +
+                "</span>" +
+                glyph("chev") +
+                '</summary><div class="equity-detail">' +
+                '<section class="card"><div class="card-head"><h2>归属、分红与股价明细</h2><div class="rowbtn">' +
+                button("记分红", "plus", "showEntry('payout'," + id + ")", "smallbtn") +
+                button("核对已归属股数", "check", "showCheck(" + id + ")", "smallbtn") +
+                "</div></div>" +
+                recTable(history, history.length, false) +
+                "</section>" +
+                schedulePanel(a, true) +
+                "</div></details>"
+              );
+            })
+            .join("") +
+          "</section>"
+        );
+      }
+      function addEquity() {
+        const companies = $("main").querySelectorAll(".equity-company"),
+          expanded = $("main").querySelector(".equity-company[open]");
+        showEntry("vest", expanded?.dataset.company ?? (companies.length === 1 ? companies[0].dataset.company : ""));
+      }
+      function loansPage() {
+        const range = currentScope(),
+          s = replay(ledger, range.at),
+          all = ledger.accounts.filter((a) => a.kind === "loan" && a.currency === currency);
+        const a = all.find((x) => x.id === specialId) || all[0];
+        const cur = currencySelect();
+        if (!a)
+          return (
+            header(
+              "贷款",
+              timeText(),
+              cur + button("新增贷款", "plus", "showNewAccount('loan')", "primary")
+            ) +
+            '<section class="card"><p class="empty">当前没有贷款项目</p></section>'
+          );
+        const timeline = s.events.filter((e) => e.at >= range.from && e.account === a.id),
+          chartEvents = timeline.filter((r) => ["loan_balance", "loan_payment"].includes(r.type));
+        const lines = [
+          {
+            name: "剩余本金",
+            color: chartColors.blue,
+            points: stateTrend(chartEvents, [a], (x) => x.balances[a.id]),
+          },
+        ];
+        bindChart(lines, range, "money");
+        const actions =
+          cur +
+          button("新增贷款", "plus", "showNewAccount('loan')") +
+          button("核对贷款", "check", "showCheck(" + secureArg(a.id) + ")");
+        return (
+          header("贷款", "独立查看剩余本金和年利率", actions) +
+          '<section class="card"><div class="card-head"><h2>' +
+          esc(a.name) +
+          '</h2><div class="rowbtn"><select class="select" aria-label="贷款项目" onchange="specialId=this.value;render()">' +
+          opts(
+            all.map((x) => [x.id, x.name]),
+            a.id
+          ) +
+          "</select>" +
+          periodSelect() +
+          '</div></div><div class="loan-metrics"><div><p class="subtle">剩余本金</p><div class="bignum">' +
+          sym(currency) +
+          money(s.balances[a.id]) +
+          '</div></div><div><p class="subtle">年利率</p><div class="bignum">' +
+          money(s.rates[a.id]) +
+          "%</div></div></div>" +
+          chartHTML(lines, asDate(range.from) + " — " + asDate(range.to)) +
+          "</section>" +
+          schedulePanel(a, false) +
+          '<section class="card sectiongap"><div class="card-head"><h2>贷款记录</h2></div>' +
+          recTable(timeline.slice().reverse()) +
+          "</section>"
+        );
+      }
+      function bindRows(root) {
+        root.querySelectorAll("[data-record],[data-account-detail]").forEach((el) => {
+          const fn = () =>
+            el.hasAttribute("data-record")
+              ? recordDetail(el.dataset.record)
+              : accountDetail(el.dataset.accountDetail);
+          el.onclick = fn;
+          el.onkeydown = (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              fn();
+            }
+          };
+        });
+      }
+      function render() {
+        materializeDue(ledger);
+        chartJob = null;
+        renderShell();
+        $("main").innerHTML =
+          page === "overview"
+            ? overview()
+            : page === "accounts"
+            ? accountsPage()
+            : page === "records"
+            ? recordsPage()
+            : page === "equity"
+            ? equityPage()
+            : loansPage();
+        bindRows($("main"));
+        chartJob?.();
+      }
+      function fileActions(mobile) {
+        const newBook =
+          '<button class="file-option" onclick="newBook()">' +
+          glyph("plus") +
+          "<span><strong>新建空白账本</strong><small>从第一个账户开始</small></span></button>";
+        const save =
+          directorySelected && !mobile
+            ? '<button class="file-option" onclick="simulateSave()">' +
+              glyph("save") +
+              "<span><strong>保存到所选目录</strong><small>个人文档 / 资产账本 / ledger.json · 演示</small></span></button>"
+            : "";
+        return newBook + save;
+      }
+      function newBook() {
+        openSheet(
+          "新建账本",
+          '<form class="stack" id="newBookForm"><label class="field">账本名称<input name="bookName" required value="我的资产账本" maxlength="35"></label><p class="notice">新建后将切换到空白账本，当前预览可先导出副本。</p><button class="primary" type="submit">创建账本</button></form>'
+        );
+        $("newBookForm").onsubmit = (e) => {
+          e.preventDefault();
+          ledgerName = e.target.bookName.value.trim() || "我的资产账本";
+          ledger = { formatVersion: ledgerVersion, accounts: [], records: [], schedules: [] };
+          currency = "CNY";
+          institution = "";
+          accountFilter = "all";
+          productClass = "";
+          category = "all";
+          analysisInstitution = "";
+          specialId = "";
+          period = "year";
+          edited = true;
+          go("accounts");
+          showNewAccount();
+        };
+      }
+      function simulateSave() {
+        edited = false;
+        closeSheet();
+        render();
+        notify("演示保存完成 · ledger.json");
+      }
+      function chooseFolder() {
+        directorySelected = true;
+        files();
+        notify("已选择演示目录");
+      }
+      function files() {
+        const mobile = window.innerWidth <= 890;
+        openSheet(
+          "本地账本",
+          '<div class="stack"><div class="notice">当前为交互设计稿。操作只影响本次预览，刷新后恢复示例账本。</div><div>' +
+            lineInfo("当前账本", ledgerName) +
+            lineInfo("数据", ledger.accounts.length + " 个项目 · " + ledger.records.length + " 条记录") +
+            "</div>" +
+            fileActions(mobile) +
+            (!mobile
+              ? '<button class="file-option" onclick="previewFolder()">' +
+                glyph("folder") +
+                "<span><strong>选择存储目录</strong><small>预览电脑端打开与保存流程</small></span></button>"
+              : "") +
+            '<button class="file-option" onclick="previewImport()">' +
+            glyph("in") +
+            '<span><strong>导入账本</strong><small>用内置样例预览导入流程</small></span></button><button class="file-option" onclick="exportCopy()">' +
+            glyph("save") +
+            "<span><strong>导出当前副本</strong><small>下载本次预览的 ledger.json</small></span></button></div>"
+        );
+      }
+      function previewFolder() {
+        openSheet(
+          "选择存储目录",
+          '<div class="stack"><p class="notice">桌面端流程预览</p>' +
+            lineInfo("选择的目录", "个人文档 / 资产账本") +
+            lineInfo("目录内的账本", "ledger.json") +
+            '<button class="primary" onclick="chooseFolder()">使用此目录</button></div>'
+        );
+      }
+      function previewImport() {
+        openSheet(
+          "导入账本",
+          '<div class="stack"><p class="subtle">演示文件</p>' +
+            lineInfo("文件名", "ledger.json") +
+            lineInfo(
+              "内容",
+              seedLedger.accounts.length + " 个项目 · " + seedLedger.records.length + " 条记录"
+            ) +
+            '<p class="notice">导入将用示例数据替换本次预览中的修改。</p><div class="panel-actions"><button class="secondary" onclick="files()">返回</button><button class="primary" onclick="restoreSeed()">导入示例账本</button></div></div>'
+        );
+      }
+      function restoreSeed() {
+        ledgerName = "示例账本";
+        directorySelected = false;
+        institution = "";
+        analysisInstitution = "";
+        accountFilter = "all";
+        productClass = "";
+        ledger = JSON.parse(JSON.stringify(seedLedger));
+        edited = false;
+        custom = null;
+        period = "year";
+        category = "all";
+        currency = "CNY";
+        go("overview");
+        notify("示例账本已打开");
+      }
+      function exportCopy() {
+        materializeDue(ledger);
+        const book = { ...ledger, formatVersion: ledgerVersion, schedules: ledger.schedules || [] };
+        const u = URL.createObjectURL(
+          new Blob([JSON.stringify(book, null, 2)], { type: "application/json" })
+        );
+        const a = document.createElement("a");
+        a.href = u;
+        a.download = "ledger.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(u), 3000);
+        notify("已导出当前账本副本");
+      }
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && materializeDue(ledger)) render();
+      });
+      function clockMidnight() {
+        const now = new Date(),
+          next = new Date(now);
+        next.setHours(24, 0, 0, 0);
+        setTimeout(() => {
+          if (materializeDue(ledger)) render();
+          clockMidnight();
+        }, next - now + 100);
+      }
+      clockMidnight();
+      let resizeTimer;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => chartJob?.(), 90);
+      });
+      render();
+    </script>
+  </body>
+</html>

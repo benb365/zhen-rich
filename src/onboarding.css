@@ -1,0 +1,222 @@
+.ob-guide {
+  width: 100%;
+  height: 100%;
+  background-color: #fff8e7;
+}
+.ob-guide-inner {
+  width: 100%;
+  max-width: 680px;
+  min-height: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 24px 20px 30px;
+}
+.ob-brand-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 26px;
+}
+.ob-brand-name {
+  color: #172b47;
+  font-size: 16px;
+  font-weight: 700;
+}
+.ob-hero {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #edda91;
+  border-radius: 20px;
+  background-color: #fff1b8;
+  padding: 24px 20px 18px;
+}
+.ob-hero-cat {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  right: 15px;
+  top: 24px;
+  border-radius: 80px;
+}
+.ob-hero-title {
+  display: block;
+  color: #172b47;
+  font-size: 35px;
+  font-weight: 700;
+  line-height: 43px;
+  max-width: 72%;
+}
+.ob-hero-copy {
+  display: block;
+  max-width: 420px;
+  color: #596477;
+  font-size: 14px;
+  line-height: 22px;
+  margin-top: 13px;
+}
+.ob-hero .btn {
+  width: 100%;
+  margin: 18px 0 0;
+}
+.ob-choice-list {
+  margin-top: 16px;
+  border: 1px solid #dce3ed;
+  border-radius: 12px;
+  background-color: #fff;
+  overflow: hidden;
+}
+.ob-choice-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 9px 12px;
+  background-color: #fff;
+}
+.ob-choice-row + .ob-choice-row {
+  border-top: 1px solid #e6ebf2;
+}
+.ob-row-icon {
+  display: flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  border-radius: 9px;
+  background-color: #edf2fa;
+  color: #365b89;
+  font-size: 18px;
+}
+.ob-row-label {
+  flex: 1;
+  color: #172b47;
+  font-size: 14px;
+  font-weight: 600;
+}
+.ob-row-arrow {
+  color: #7890a8;
+  font-size: 22px;
+  margin-left: 8px;
+}
+
+.ob-chat {
+  width: 100%;
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 14px 16px 24px;
+}
+.ob-chat-turn {
+  margin: 10px 0 15px;
+}
+.ob-speaker {
+  display: block;
+  color: #66768a;
+  font-size: 12px;
+  margin: 0 0 5px 3px;
+}
+.ob-user-turn .ob-speaker {
+  text-align: right;
+  margin-right: 3px;
+}
+.ob-bubble {
+  width: 92%;
+  border: 1px solid #dce3ed;
+  border-radius: 14px 14px 14px 4px;
+  background-color: #fff;
+  padding: 12px 14px;
+}
+.ob-bubble text {
+  color: #172b47;
+  font-size: 14px;
+  line-height: 22px;
+}
+.ob-user-bubble {
+  margin-left: auto;
+  border-color: #cddaf0;
+  border-radius: 14px 14px 4px 14px;
+  background-color: #e7eefb;
+}
+.ob-prompt-text {
+  display: block;
+  margin-bottom: 10px;
+}
+.ob-prompt-card {
+  width: 100%;
+}
+.ob-copy-hint {
+  display: block;
+  margin-top: 8px;
+  color: #31558a !important;
+  font-size: 12px !important;
+  font-weight: 650;
+  text-align: right;
+}
+.ob-download-reference {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 5px;
+}
+.ob-file-note {
+  color: #586b82;
+  font-size: 12px;
+  line-height: 18px;
+  margin-top: 6px;
+}
+.ob-inventory,
+.ob-check-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+}
+.ob-inventory text,
+.ob-check-list text {
+  padding: 2px 0;
+}
+.ob-json-bubble {
+  width: 100%;
+  padding: 12px;
+}
+.ob-json-meta {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding: 7px 2px 4px;
+}
+.ob-json-meta text {
+  color: #66768a;
+  font-size: 11px;
+}
+.ob-json-meta text + text {
+  color: #31558a;
+}
+.ob-json-scroll {
+  width: 100%;
+  height: 340px;
+  margin: 10px 0;
+  border: 1px solid #d9e1ec;
+  border-radius: 9px;
+  background-color: #f5f7fa;
+}
+.ob-json-lines {
+  min-width: 100%;
+  padding: 10px;
+}
+.ob-json-lines text {
+  display: block;
+  color: #193453;
+  font-family: monospace;
+  font-size: 11px;
+  line-height: 17px;
+  white-space: pre;
+}
+
+.roomy .ob-guide-inner {padding-top:44px;}
+.roomy .ob-hero {padding:30px;}
+.roomy .ob-hero-title {font-size:43px;line-height:50px;}
+.roomy .ob-hero-cat {width:120px;height:120px;right:32px;top:15px;}
+.roomy .ob-chat {padding:18px 22px;}

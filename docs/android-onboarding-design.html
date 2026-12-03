@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>朕的钱 · Android 首次建账设计稿</title>
+<link rel="icon" href="../assets/brand/favicon-32.png">
+<style>
+:root{color-scheme:light;--ink:#172b47;--muted:#566b82;--line:#dce3ed;--blue:#365fa7;--page:#f2f5fa;--paper:#fff;--yellow:#ffdf68}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#eef2f6;font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+button,a,input,label,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #517aba;outline-offset:3px}
+button{border:0;background:none}h1,h2,h3,p{margin:0}.glyph{width:20px;height:20px;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.board{max-width:1252px;margin:0 auto;padding:26px 44px 30px}.mast{display:flex;align-items:center;gap:10px;border-bottom:1px solid #cbd5e0;padding-bottom:17px}.mast img{width:30px;height:30px;border-radius:8px}.mast b{font-size:16px}.mast small{margin-left:auto;color:var(--muted);font-size:13px}
+.title-row{display:flex;align-items:end;justify-content:space-between;margin:24px 0 22px;gap:12px}.title-row h1{font-size:clamp(29px,3vw,43px);letter-spacing:-.055em;line-height:1.2}.title-row p{color:var(--muted);margin-top:7px}.reset{padding:7px 12px;border:1px solid #cbd5e0;border-radius:8px;white-space:nowrap;background:#ffffff80;font-size:12px;display:flex;align-items:center;gap:6px}.reset .glyph{width:15px;height:15px}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,44px)}.frame-title{display:flex;align-items:baseline;justify-content:space-between;margin:0 4px 9px}.frame-title h2{font-size:16px;font-weight:650}.frame-title button{color:var(--blue);font-size:12px;padding:3px}.mobile-tabs{display:none}
+.device{position:relative;width:100%;max-width:366px;aspect-ratio:360/678;margin:auto;background:#fff;border:5px solid #24354b;border-radius:30px;overflow:hidden;box-shadow:0 10px 25px -17px #26364a80;display:flex;flex-direction:column;isolation:isolate;container-type:inline-size}
+.status{height:30px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:2px 18px 0;background:white;font-size:12px;font-weight:670;color:#172634}.status-right{display:flex;align-items:center;gap:5px}.signal{font-size:11px;letter-spacing:-2px}.battery{width:15px;height:8px;border:1px solid #293849;border-radius:2px;box-shadow:inset 10px 0 #293849}.android-bar{height:15px;background:#fff;display:grid;place-items:center;flex:none;z-index:5}.android-bar:before{content:"";width:72px;height:3px;border-radius:99px;background:#1e2b39}.view{min-height:0;flex:1;position:relative;background:var(--page);display:flex;flex-direction:column}
+.appbar{height:47px;flex:none;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 13px;gap:5px}.appbar .book{font-size:12px;color:var(--ink);border:1px solid var(--line);padding:5px 8px;border-radius:7px}.appbar .back{width:34px;color:var(--blue);text-align:left;padding:5px 0}.appbar strong{font-size:16px}.balance{width:34px}.appbar .gear{width:23px}.scroll{padding:16px;overflow:auto;min-height:0;flex:1;scrollbar-width:thin}.page-label{font-size:21px;letter-spacing:-.04em;margin-bottom:13px}.home-hero{position:relative;isolation:isolate;padding:20px 15px 15px;background:#fff1b8;overflow:hidden;border:1px solid #edda91;border-radius:15px}.home-hero h2{position:relative;z-index:1;font-size:clamp(22px,7.3cqw,28px);letter-spacing:-.06em;line-height:1.18}.hero-img{position:absolute;width:35%;right:12px;top:14px;border-radius:50%;box-shadow:0 0 0 4px #fff6ca,0 0 0 5px #ebd580;z-index:-1}.home-hero p{font-size:12px;line-height:1.65;color:#555049;max-width:68%;margin:12px 0 18px}
+.btn{width:100%;border:1px solid var(--line);border-radius:9px;background:white;min-height:41px;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 9px}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn .glyph{width:16px;height:16px}.textbtn{color:var(--blue);padding:9px 2px;font-size:12px}.rows{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:white;margin-top:12px}.row{display:flex;width:100%;align-items:center;gap:10px;text-align:left;padding:13px 12px;background:white}.row+.row{border-top:1px solid var(--line)}.row b{font-size:13px}.trailing{margin-left:auto;color:#7890a8;width:14px;height:14px}.tile{width:32px;height:32px;display:grid;place-items:center;color:#365b89;background:#edf2fa;border-radius:9px;flex:none}.tile .glyph{width:17px;height:17px}
+.nav{display:flex;justify-content:space-around;border-top:1px solid var(--line);background:#fff;padding:6px 0 4px}.nav div{display:grid;justify-items:center;gap:2px;color:var(--muted);font-size:10px}.nav .glyph{height:17px;width:17px}.nav .on{color:var(--blue);font-weight:700}.nav .on .glyph{background:#e4ecf9;box-sizing:content-box;padding:1px 12px;height:15px;border-radius:8px}
+.white{background:#fff}.body-title{font-size:23px;letter-spacing:-.045em;margin:3px 0 4px}.lead{font-size:13px;line-height:1.65;color:var(--muted);margin-bottom:17px}.tabs{display:flex;background:#ecf1f7;border-radius:9px;padding:3px;margin:14px 0}.tabs button{flex:1;border-radius:7px;padding:7px 2px;font-size:13px;color:var(--muted)}.tabs button.sel{color:var(--blue);background:white;box-shadow:0 1px 3px #18294421;font-weight:650}
+.pick{width:100%;display:grid;place-items:center;align-content:center;gap:7px;border:1px dashed #adbed7;border-radius:12px;background:#f8faff;min-height:154px}.pick .tile{width:42px;height:42px}.pick b{color:var(--blue)}.pick small{color:var(--muted)}.under{display:block;text-align:center;margin:6px auto 0}.field{width:100%;height:145px;margin:0 0 8px;background:#f8faff;border:1px solid #c6d3e6;border-radius:9px;padding:11px;resize:vertical;color:var(--ink);font:12px/1.55 ui-monospace,monospace}.error{font-size:12px;color:#a43544;margin:0 0 9px}.helper{color:var(--muted);font-size:12px;margin-top:12px}.footer{display:flex;gap:8px;padding:12px 16px;flex:none;background:white;border-top:1px solid var(--line)}.footer .btn:first-child:not(:only-child){flex:.7}
+.statbox{display:grid;grid-template-columns:1fr 1fr;background:#e8eef8;border-radius:12px;padding:14px 12px;margin:14px 0;gap:10px}.statbox>div+div{border-left:1px solid #cdd9eb;padding-left:15px}.statbox small{display:block;color:var(--muted)}.statbox b{font-size:25px}.detail{font-size:12px;color:var(--muted)}.acct{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.acct small{margin-left:auto;color:var(--muted)}
+.speaker{display:flex;align-items:center;gap:6px;margin:12px 0 5px;font-size:12px;color:var(--muted)}.speaker.me{justify-content:flex-end}
+.prompt{display:block;width:calc(100% - 14px);margin-left:auto;border:1px solid #cddaf0;border-radius:14px 14px 4px 14px;background:#e7eefb;padding:13px 14px;text-align:left;line-height:1.7;font-size:13px;overflow-wrap:anywhere}
+.prompt:hover{border-color:#98b0d5}.prompt code{color:#254783;font:600 12px/1.7 ui-monospace,monospace}.copy-hint{display:flex;justify-content:flex-end;align-items:center;gap:5px;margin-top:6px;color:#31558a;font-size:12px;font-weight:600}.copy-hint .glyph{width:13px;height:13px}
+.reply{width:fit-content;max-width:calc(100% - 20px);border:1px solid var(--line);background:white;border-radius:14px 14px 14px 4px;padding:10px 13px;font-size:13px;line-height:1.65;overflow-wrap:anywhere}.reply.mine{margin-left:auto;background:#e7eefb;border-color:#cddaf0;border-radius:14px 14px 4px 14px}.reply code{font-size:12px}.reply.json-reply{width:100%;max-width:100%;padding:10px}.json-caption{display:flex;align-items:center;justify-content:space-between;padding:8px 2px 4px;color:var(--muted);font-size:11px}.json-caption .glyph{width:12px;height:12px;margin-right:4px}.json-code-wrap{max-height:190px;max-width:100%;overflow:auto;border:1px solid #d9e1ec;border-radius:8px;background:#f5f7fa}.json-code{display:block;width:max-content;min-width:100%;padding:10px;color:#193453;font:10px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;user-select:text}
+.toast{position:absolute;bottom:55px;left:50%;transform:translateX(-50%);max-width:90%;width:max-content;padding:8px 12px;color:white;background:var(--ink);border-radius:7px;font-size:12px;z-index:8;box-shadow:0 4px 15px #142a4320}.ok{margin:8px 0;color:#216b58;font-size:13px}
+@media(max-width:930px){.board{padding:20px 16px}.gallery{gap:12px}.device{border-width:4px}.scroll{padding:12px}.home-hero{padding:14px 10px 12px}}
+@media(max-width:759px){body{background:#eef2f6}.board{padding:12px 12px 18px}.mast{padding-bottom:9px}.mast img{width:23px;height:23px}.mast small{font-size:11px}.title-row{margin:12px 0}.title-row h1{font-size:26px}.title-row p{font-size:12px;margin-top:3px}.reset{font-size:11px}.gallery{display:block}.frame{display:none}.frame.active{display:block}.mobile-tabs{display:flex;justify-content:center;gap:4px;margin-bottom:10px}.mobile-tabs button{padding:6px 12px;color:#5b6d84;border-radius:18px;font-size:12px}.mobile-tabs .sel{background:#dce6f4;color:#25497d;font-weight:650}.frame-title{display:none}.device{max-width:370px;max-height:780px;aspect-ratio:360/655}.scroll{padding:16px}.home-hero{padding:20px 15px 15px}}
+.guide{background:linear-gradient(180deg,#fff3c9 0%,#fff9e7 48%,#fff 76%);padding:24px 20px 20px;display:flex;flex-direction:column}
+.guide .home-hero{background:none;border:0;border-radius:0;overflow:visible;padding:15px 0 0}
+.guide .guide-brand{color:#6d542c;font-weight:650;margin-bottom:12px;font-size:13px;letter-spacing:.04em}
+.guide .home-hero h2{font-size:clamp(31px,10cqw,40px)}
+.guide .hero-img{width:29%;right:3px;top:34px}
+.guide .home-hero p{max-width:100%;margin:18px 0 16px;font-size:13px}
+.guide .rows{flex-shrink:0;margin-top:16px}.guide .row{min-height:52px}
+.guide-exit{align-self:center;margin-top:auto;padding-top:22px}
+.gear-btn{border:0;background:none;display:grid;place-items:center;width:36px;height:36px}
+.inventory{margin:6px 0 0;padding-left:20px}.inventory li{padding:2px 0}.replace-note{color:#864c24;background:#fff3db;border-radius:8px;padding:9px 12px;margin-top:12px;font-size:12px}
+</style>
+</head>
+<body>
+<main class="board">
+<header class="mast"><img src="../assets/brand/touch-icon.png" alt=""><b>朕的钱</b><small>Android · 交互设计稿</small></header>
+<div class="title-row"><div><h1>首次建账</h1><p>点击手机画面体验从 AI 建账到导入的流程。</p></div><button class="reset" id="reset">重置预览</button></div>
+<nav class="mobile-tabs" aria-label="预览场景"></nav>
+<div class="gallery" id="gallery"></div>
+</main>
+<script>
+'use strict';
+const paths = {
+ gear:'<path d="m9 4 1-2h4l1 2 2 1 2 .3 2 3-1 2v3l1 2-2 3-2 .3-2 1-1 2h-4l-1-2-2-1-2-.3-2-3 1-2v-3l-1-2 2-3L7 5z"/><circle cx="12" cy="11.8" r="3"/>',
+ file:'<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/>',folder:'<path d="M3 7V4h7l2 3h9v12H3z"/>',manual:'<path d="M4 20l4-1 12-12-3-3L5 16z"/>',spark:'<path d="m12 3 2.1 6.9L21 12l-6.9 2.1L12 21l-2.1-6.9L3 12l6.9-2.1z"/>',
+ copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/>',right:'<path d="m9 5 7 7-7 7"/>',left:'<path d="m15 5-7 7 7 7"/>',down:'<path d="m6 9 6 6 6-6"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',home:'<path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z"/>',wallet:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M16 10h5v5h-5z"/>',list:'<path d="M5 5h14M5 12h14M5 19h14"/>',equity:'<path d="m3 16 6-6 4 3 7-8m-5 0h5v5"/>',loans:'<path d="m3 8 9-5 9 5H3zm2 12h14M7 10v7m5-7v7m5-7v7"/>',chat:'<path d="M4 4h16v12h-9l-5 4v-4H4z"/><path d="M8 9h8"/>',check:'<path d="m4 12 5 5L20 6"/>'
+};
+const icon = name => '<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24">'+paths[name]+'</svg>';
+const labels = ['独立建账引导','AI 对话示意','粘贴与核对'];
+const initial = ['home','chat','import'];
+const esc = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sample = {
+  formatVersion:'0.4',
+  accounts:[
+    {id:'cmb',kind:'cash',name:'招行活期',institution:'招商银行',currency:'CNY'},
+    {id:'cmb-wealth',kind:'investment',name:'招行稳健理财',institution:'招商银行',currency:'CNY',category:'固收理财'},
+    {id:'broker',kind:'investment',name:'华泰证券',institution:'华泰证券',currency:'CNY',category:'stock'}
+  ],
+  records:[
+    {id:'b-cmb-25',type:'balance',at:'2025-11-01T09:00',account:'cmb',amount:'180000'},
+    {id:'b-w1-25',type:'balance',at:'2025-11-01T09:04',account:'cmb-wealth',amount:'78000'},
+    {id:'b-stock-25',type:'balance',at:'2025-11-01T09:06',account:'broker',amount:'110000'}
+  ],
+  schedules:[]
+};
+const sharedReferencePath = '/storage/emulated/0/Download/朕的钱/ledger-reference.jsonc';
+function initialState(page){return {page,tab:'paste',draft:'',error:'',book:null,pending:null,source:'',history:[]}}
+const states = initial.map(initialState);
+const root = document.getElementById('gallery');
+const device = i=>root.children[i].querySelector('.device');
+const act = (action,text,cls='btn')=>'<button type="button" class="'+cls+'" data-act="'+action+'">'+text+'</button>';
+const heading = text=>'<header class="appbar">'+act('back',icon('left')+'<span hidden>返回</span>','back')+'<strong>'+text+'</strong><span class="balance"></span></header>';
+const actions = (primary, secondary)=>'<div class="footer">'+(secondary?act(secondary[0],secondary[1]):'')+act(primary[0],primary[1],'btn primary')+'</div>';
+const nav = '<div class="nav">'+['总览','账户','记录','内部股','贷款'].map((n,i)=>'<div class="'+(i===0?'on':'')+'">'+icon(['home','wallet','list','equity','loans'][i])+n+'</div>').join('')+'</div>';
+function row(action,label,glyph){return act(action,'<span class="tile">'+icon(glyph)+'</span><b>'+label+'</b><span class="trailing">'+icon('right')+'</span>','row')}
+function bar(){return '<div class="appbar"><button class="gear-btn" aria-label="设置" data-act="settings">'+icon('gear')+'</button>'+act('menu','本机账本 ⌄','book')+'</div>'}
+function guide(s) {
+  return '<main class="scroll guide"><section class="home-hero"><div class="guide-brand">朕的钱</div>'
+    +'<img class="hero-img" src="../assets/brand/touch-icon.png" alt=""><h2>'+(s.book?'建账引导':'建立你的<br>第一本账')+'</h2>'
+    +'<p>把资产逐项告诉 AI，把它给你的 JSON 粘贴回来。</p>'+act('chat',icon('spark')+'用自己的 AI 建账','btn primary')+'</section>'
+    +'<div class="rows">'+row('import','导入已有账本','folder')+row('manual','手动建账','manual')+row('example','载入示例账本','file')+'</div>'
+    +(s.book?act('back','返回设置','textbtn guide-exit'):'')+'</main>';
+}
+function settings(){return heading('设置')+'<section class="scroll"><div class="rows">'+row('guide','建账引导','spark')+'</div></section>'}
+function chat() {
+  const firstMessage = '请参考 <code>'+esc(sharedReferencePath)+'</code>，帮我做期初盘点。等我确认录入完毕后，把完整账本放进一个可以复制的 JSON 代码块。';
+  const copyButton = act('copy', '<span class="prompt-text">'+firstMessage+'</span><span class="copy-hint">'+icon('copy')+'点击复制提示词</span>', 'prompt');
+  const json = JSON.stringify(sample,null,2);
+  const jsonReply = '<p class="speaker">AI</p><div class="reply json-reply"><p>三项都记好了。这是你的账本 JSON。</p><div class="json-caption"><span>JSON</span><span>'+icon('copy')+'复制 JSON（示意）</span></div><div class="json-code-wrap"><pre class="json-code">'+esc(json)+'</pre></div></div>';
+  return heading('AI 对话示意')+'<div class="scroll"><p class="speaker me">你</p>'+copyButton
+    +'<p class="speaker">AI</p><p class="reply">请告诉我盘点日期，以及每个账户的名称、类型、币种和金额。</p>'
+    +'<p class="speaker me">你</p><div class="reply mine"><p>2025 年 11 月 1 日上午盘点，都是人民币。</p><ul class="inventory"><li>招商银行活期存款，18 万元</li><li>招商银行稳健理财，7.8 万元</li><li>华泰证券账户总资产，11 万元</li></ul></div>'
+    +'<p class="speaker">AI</p><p class="reply">这三项分别计入活期、理财和证券账户，期初合计 36.8 万元。确认后我生成账本 JSON，可以吗？</p>'
+    +'<p class="speaker me">你</p><p class="reply mine">确认，这就是全部期初资产。</p>'
+    +jsonReply+'</div>'
+    +actions(['pasteImport','去粘贴 JSON']);
+}
+function importer(s) {
+  const paste = s.tab==='paste';
+  const tabs = '<div class="tabs">'+act('pastetab','粘贴 JSON',paste?'sel':'')+act('filetab','选择文件',paste?'':'sel')+'</div>';
+  const field = paste
+    ? '<label class="detail" for="draft-'+s.i+'">账本 JSON</label><textarea id="draft-'+s.i+'" class="field" spellcheck="false" placeholder="长按此处，粘贴 AI 给你的完整 JSON">'+esc(s.draft)+'</textarea>'
+    : act('pick','<span class="tile">'+icon('folder')+'</span><b>选择账本文件</b><small>ledger.json</small>','pick')+'<input type="file" accept=".json,application/json" hidden>';
+  return heading('导入账本')+'<section class="scroll white"><h2 class="body-title">'+(paste?'粘贴账本 JSON':'选择已有账本')+'</h2>'
+    +'<p class="lead">'+(paste?'复制 AI 回复里的 JSON，粘贴到下面，核对后即可使用。':'选择设备上保存的 ledger.json。')+'</p>'+tabs+field
+    +(s.error?'<p class="error" role="alert">'+esc(s.error)+'</p>':'')+(paste?act('parse','核对账本','btn primary'):'')
+    +act('demo',paste?'试填示例 JSON':'用示例文件预览核对','textbtn under')+'</section>';
+}
+function review(s) {
+  const b=s.pending;
+  return heading('核对账本')+'<section class="scroll white"><h2 class="body-title">确认使用这本账？</h2><p class="lead">'+esc(s.source)+'</p>'
+    +'<div class="statbox"><div><small>账户</small><b>'+b.accounts.length+'</b> 个</div><div><small>记录</small><b>'+b.records.length+'</b> 条</div></div>'
+    +b.accounts.map(a=>'<div class="acct"><span class="tile">'+icon('wallet')+'</span>'+esc(a.name)+'<small>'+esc(a.currency||'')+'</small></div>').join('')
+    +(s.book?'<p class="replace-note">确认后将替换当前账本。</p>':'')+'</section>'+actions(['finish','确认使用'],['back','返回']);
+}
+function imported(s) {
+  const b=s.book;
+  return bar()+'<div class="scroll"><h2 class="page-label">资产总览</h2>'
+    +'<div class="statbox"><div><small>账户</small><b>'+b.accounts.length+'</b> 个</div><div><small>记录</small><b>'+b.records.length+'</b> 条</div></div>'
+    +b.accounts.map(a=>'<div class="acct">'+icon('wallet')+esc(a.name)+'</div>').join('')+'</div>'+nav;
+}
+function aux(s) {
+  if(s.page==='menu')return heading('本机账本')+'<div class="scroll white"><div class="rows">'+row('import','导入账本','folder')+'</div></div>';
+  return heading('手动建账')+'<div class="scroll white"><h2 class="body-title">新建第一个账户</h2><p class="lead">这里接入现有的新建账户表单。</p></div>';
+}
+function render(i) {
+  const s=states[i];
+  s.i=i;
+  const draw={home:s.book?imported:guide,guide,settings,chat,import:importer,review,done:imported};
+  device(i).querySelector('.view').innerHTML=(draw[s.page]||aux)(s);
+}
+function show(i,p){const s=states[i];if(p!==s.page)s.history.push(s.page);s.page=p;render(i)}
+function back(i){const s=states[i];s.page=s.history.pop()||'home';render(i)}
+function toast(i,msg){const d=device(i);d.querySelector('.toast')?.remove();const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=msg;d.append(t);setTimeout(()=>t.remove(),2600)}
+async function copyPrompt(i) {
+  const content = device(i).querySelector('.prompt-text');
+  try {
+    await navigator.clipboard.writeText(content.textContent);
+    toast(i,'提示词已复制');
+  } catch {
+    const selection = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(content);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    toast(i,'已选中提示词，请长按复制');
+  }
+}
+function parse(i,raw,name){const s=states[i];let b;try{b=JSON.parse(raw.replace(/^\uFEFF/,''))}catch{s.error='无法解析 JSON。请粘贴完整内容，去掉代码块外的说明。';render(i);return}
+if(!b||!['0.4',4].includes(b.formatVersion)||!['accounts','records','schedules'].every(k=>Array.isArray(b[k]))||b.accounts.some(a=>!a||typeof a.name!=='string')){s.error='账本格式不匹配。请核对版本、账户、记录和计划列表。';render(i);return}s.pending=b;s.source=name;s.error='';show(i,'review')}
+function demo(i){const s=states[i];if(s.tab==='paste'){s.draft=JSON.stringify(sample,null,2);s.error='';render(i)}else parse(i,JSON.stringify(sample),'ledger.json · 演示文件')}
+function setMobile(i){document.querySelectorAll('.frame').forEach((f,j)=>f.classList.toggle('active',i===j));document.querySelectorAll('.mobile-tabs button').forEach((b,j)=>b.classList.toggle('sel',i===j))}
+function reset(){states.forEach((s,i)=>{Object.assign(s,initialState(initial[i]));render(i)});setMobile(0)}
+function activate(i,action) {
+  const s=states[i];
+  switch(action) {
+    case 'back': return back(i);
+    case 'copy': return copyPrompt(i);
+    case 'pasteImport': case 'import': s.tab='paste';s.error='';return show(i,'import');
+    case 'pastetab': case 'filetab': s.tab=action==='filetab'?'file':'paste';s.error='';return render(i);
+    case 'pick': return device(i).querySelector('input[type=file]').click();
+    case 'parse': return parse(i,s.draft,'粘贴的 JSON');
+    case 'demo': return demo(i);
+    case 'example': case 'jump': return parse(i,JSON.stringify(sample),'内置示例账本 · 三项期初节选');
+    case 'finish':
+      s.book=s.pending;s.pending=null;s.history=[];s.page='home';render(i);return;
+    case 'previewSettings':
+      // Reviewer shortcut to the settings of an already-loaded ledger.
+      if(!s.book)s.book=sample;
+      s.page='home';s.history=[];return show(i,'settings');
+    default: return show(i,action);
+  }
+}
+labels.forEach((label,i)=>{
+  const f=document.createElement('section');
+  f.className='frame';
+  const shortcut=i===0?act('previewSettings','预览设置入口 →',''):i===2?act('jump','预览核对 →',''):'';
+  f.innerHTML='<div class="frame-title"><h2>'+label+'</h2>'+shortcut+'</div><div class="device"><div class="status" aria-hidden="true"><span>09:41</span><span class="status-right"><span class="signal">▂▄▆</span><span class="battery"></span></span></div><div class="view"></div><div class="android-bar"></div></div>';
+  root.append(f);
+  f.addEventListener('input',e=>{if(e.target.classList.contains('field'))states[i].draft=e.target.value});
+  f.addEventListener('change',async e=>{
+    if(e.target.type!=='file'||!e.target.files[0])return;
+    const file=e.target.files[0];
+    try{parse(i,await file.text(),file.name)}
+    catch{states[i].error='读取文件失败，请重新选择。';render(i)}
+  });
+  f.addEventListener('click',e=>{const a=e.target.closest('[data-act]')?.dataset.act;if(a)activate(i,a)});
+  const b=document.createElement('button');
+  b.textContent=['引导','AI 对话','粘贴'][i];b.addEventListener('click',()=>setMobile(i));
+  document.querySelector('.mobile-tabs').append(b);
+});
+document.getElementById('reset').addEventListener('click',reset);
+reset();
+</script>
+</body>
+</html>

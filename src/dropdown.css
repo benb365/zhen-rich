@@ -1,0 +1,32 @@
+.dropdown-layer, .dropdown-dismiss {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+.dropdown-layer {
+  z-index: 10;
+}
+.dropdown-dismiss {
+  background-color: transparent;
+}
+.dropdown-panel {
+  position: absolute;
+  border: 1px solid #cbd6e6;
+  border-radius: 7px;
+  background-color: #fff;
+  overflow: hidden;
+  box-shadow: 0 5px 16px rgba(23, 43, 71, .16);
+}
+.dropdown-filter {
+  min-width: 56px;
+  max-width: 100%;
+}
+.dropdown-option {
+  height: 40px;
+}
+.dropdown-text {
+  min-width: 0;
+  text-overflow: ellipsis;
+}

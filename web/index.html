@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7f9">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/touch-icon.png">
+  <link rel="stylesheet" href="./runtime/static/css/client.css">
+  <script type="module" src="./runtime/static/js/client.js"></script>
+  <style>
+    html, body, lynx-view { width: 100%; height: 100%; margin: 0; }
+    html, body { overscroll-behavior-y: none; }
+    body { font-family: system-ui, sans-serif; background: #f6f7f9; }
+    lynx-view { display: block; }
+    dialog { border: 0; border-radius: 16px; padding: 24px; color: #212b3b; max-width: min(82vw, 360px); box-shadow: 0 10px 50px #17203338; }
+    dialog::backdrop { background: #17203360; }
+    dialog p { margin: 0 0 20px; line-height: 1.5; }
+    dialog textarea { box-sizing: border-box; width: 100%; height: 120px; margin: 0 0 16px; resize: vertical; }
+    dialog button { font: inherit; border: 0; padding: 9px 15px; border-radius: 8px; cursor: pointer; }
+    dialog button:first-of-type { background: #315f58; color: white; margin-right: 8px; }
+  </style>
+</head>
+<body>
+  <lynx-view></lynx-view>
+  <dialog id="gesture" aria-labelledby="gesture-message">
+    <p id="gesture-message"></p>
+    <button type="button" id="continue">继续</button>
+    <button type="button" id="cancel">取消</button>
+  </dialog>
+</body>
+</html>

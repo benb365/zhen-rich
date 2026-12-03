@@ -1,0 +1,32 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'app.raiseup.ledger'
+    compileSdk 33
+    defaultConfig {
+        applicationId 'app.raiseup.ledger'
+        minSdk 23
+        targetSdk 33
+        versionCode 1
+        versionName '1.0'
+    }
+    sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/ledgerAssets'))
+}
+
+def nativeBundle = rootProject.file('../dist/native/main.lynx.bundle')
+def copyLedgerBundle = tasks.register('copyLedgerBundle', Copy) {
+    from nativeBundle
+    from rootProject.file('../docs/ledger-reference.jsonc')
+    from rootProject.file('../assets/brand/touch-icon.png')
+    into layout.buildDirectory.dir('generated/ledgerAssets')
+}
+tasks.named('preBuild').configure {
+    dependsOn copyLedgerBundle
+    doLast {
+        if (!nativeBundle.isFile()) throw new GradleException("Missing dist/native/main.lynx.bundle. Build the ReactLynx application first.")
+    }
+}
+dependencies {
+    implementation 'org.lynxsdk.lynx:lynx:4.2.0'
+    implementation 'org.lynxsdk.lynx:xelement-input:4.2.0'
+}
